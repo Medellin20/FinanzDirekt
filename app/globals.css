@@ -1,0 +1,190 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+  }
+
+  ::selection {
+    @apply bg-crimson text-ivory;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+    font-variation-settings: "wdth" 100;
+  }
+
+  /* Focus visible cohérent sur tout le site */
+  :focus-visible {
+    outline: 2px solid #a5222e;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  input,
+  select,
+  textarea {
+    @apply font-sans;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1180px] px-5 sm:px-8;
+  }
+
+  .flag-edge {
+    border-image: linear-gradient(to right, #211d1e 33.33%, #a5222e 33.33% 66.67%, #e8b34e 66.67%) 1;
+  }
+
+  .editorial-heading {
+    font-family: Georgia, "Times New Roman", serif;
+    letter-spacing: -0.045em;
+  }
+
+  .hero-surface {
+    background-color: #211d1e;
+    background-image:
+      linear-gradient(120deg, transparent 60%, rgba(165, 34, 46, 0.22)),
+      radial-gradient(ellipse at 95% 100%, rgba(232, 179, 78, 0.14), transparent 45%);
+  }
+
+  .eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-[0.18em] text-crimson-light;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-primary {
+    @apply btn bg-crimson text-ivory hover:bg-crimson-deep hover:shadow-lift active:scale-[0.98];
+  }
+
+  .btn-accent {
+    @apply btn bg-amber text-ink hover:brightness-105 hover:shadow-lift active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply btn border border-line bg-white/70 text-ink hover:border-crimson hover:text-crimson;
+  }
+
+  .card {
+    @apply rounded-card border border-line bg-white shadow-soft;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-[13px] font-semibold text-ink/70;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-line bg-white px-4 py-3 text-[15px] text-ink outline-none transition-colors placeholder:text-ink/35 focus:border-crimson;
+  }
+
+  /* Trame « papier millimétré » : rappel des tableaux d'amortissement */
+  .grid-paper {
+    background-image: linear-gradient(
+        to right,
+        rgba(92, 57, 44, 0.07) 1px,
+        transparent 1px
+      ),
+      linear-gradient(to bottom, rgba(92, 57, 44, 0.07) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+}
+
+/* Slider de simulation */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: #ded4c8;
+  outline-offset: 6px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 26px;
+  width: 26px;
+  border-radius: 999px;
+  background: #a5222e;
+  border: 4px solid #ffffff;
+  box-shadow: 0 4px 12px rgba(32, 28, 26, 0.25);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"]::-moz-range-thumb {
+  height: 22px;
+  width: 22px;
+  border-radius: 999px;
+  background: #a5222e;
+  border: 4px solid #ffffff;
+  box-shadow: 0 4px 12px rgba(32, 28, 26, 0.25);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page-entrance {
+    animation: page-entrance 560ms ease-out both;
+  }
+
+  .hero-light {
+    background: radial-gradient(ellipse at 75% 50%, rgb(232 179 78 / 14%), transparent 60%);
+    animation: hero-light 4.6s ease-in-out both;
+  }
+
+  .estimate-light {
+    background-image: linear-gradient(105deg, transparent 30%, rgb(232 179 78 / 10%), transparent 65%);
+    background-size: 240% 100%;
+    background-repeat: no-repeat;
+    animation: estimate-light 2.4s ease-out 500ms both;
+  }
+}
+
+@keyframes page-entrance {
+  from { opacity: 0.75; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes hero-light {
+  from { opacity: 0.24; transform: translate3d(10%, -10%, 0); }
+  55% { opacity: 1; }
+  to { opacity: 0.55; transform: translate3d(-9%, 8%, 0); }
+}
+
+@keyframes estimate-light {
+  from { background-position: 110% 0; }
+  to { background-position: -95% 0; }
+}
