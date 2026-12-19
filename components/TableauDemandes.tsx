@@ -21,12 +21,12 @@ import {
 import type { Demande, DemandeStatut, Settings } from "@/lib/types";
 
 const FILTRES: Array<{ value: DemandeStatut | "toutes"; label: string }> = [
-  { value: "toutes", label: "Alle" },
-  { value: "nouvelle", label: "Neu" },
-  { value: "en_cours", label: "In Bearbeitung" },
-  { value: "acceptee", label: "Angenommen" },
-  { value: "refusee", label: "Abgelehnt" },
-  { value: "archivee", label: "Archiviert" },
+  { value: "toutes", label: "Todas" },
+  { value: "nouvelle", label: "Nueva" },
+  { value: "en_cours", label: "En estudio" },
+  { value: "acceptee", label: "Aprobada" },
+  { value: "refusee", label: "Rechazada" },
+  { value: "archivee", label: "Archivada" },
 ];
 
 export default function TableauDemandes({
@@ -89,7 +89,7 @@ export default function TableauDemandes({
   }
 
   async function supprimer(id: string) {
-    if (!confirm("Diesen Antrag endgültig löschen?")) return;
+    if (!confirm("¿Eliminar definitivamente esta solicitud?")) return;
     setSuppressionEnCours(true);
     setErreurSuppression(null);
     try {
@@ -98,13 +98,13 @@ export default function TableauDemandes({
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) {
-        throw new Error(data.error || "Der Antrag konnte nicht gelöscht werden.");
+        throw new Error(data.error || "No se ha podido eliminar la solicitud.");
       }
       setDemandes((list) => list.filter((d) => d.id !== id));
       setOuvert(null);
     } catch (error) {
       setErreurSuppression(
-        error instanceof Error ? error.message : "Der Antrag konnte nicht gelöscht werden."
+        error instanceof Error ? error.message : "No se ha podido eliminar la solicitud."
       );
     } finally {
       setSuppressionEnCours(false);
@@ -113,18 +113,18 @@ export default function TableauDemandes({
 
   function exporterCsv() {
     const entetes = [
-      "Vorgangsnummer",
-      "Eingegangen am",
-      "Status",
-      "Kreditart",
-      "Betrag",
-      "Laufzeit",
-      "Nachname",
-      "Vorname",
-      "Telefon",
-      "E-Mail",
-      "Ort",
-      "Monatliches Einkommen",
+      "Referencia",
+      "Fecha de recepción",
+      "Estado",
+      "Tipo de préstamo",
+      "Importe",
+      "Plazo",
+      "Apellidos",
+      "Nombre",
+      "Teléfono",
+      "Correo electrónico",
+      "Localidad",
+      "Ingresos mensuales",
     ];
     const lignes = visibles.map((d) =>
       [
@@ -150,7 +150,7 @@ export default function TableauDemandes({
     );
     const a = document.createElement("a");
     a.href = url;
-    a.download = `Kreditantraege-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `Solicitudes-${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   }
@@ -160,10 +160,10 @@ export default function TableauDemandes({
       {/* Indicateurs */}
       <div className="grid gap-4 sm:grid-cols-3">
         {[
-          { label: "Eingegangene Anträge", valeur: String(compteurs.total) },
-          { label: "In Bearbeitung", valeur: String(compteurs.nouvelles) },
+          { label: "Solicitudes recibidas", valeur: String(compteurs.total) },
+          { label: "Nuevas", valeur: String(compteurs.nouvelles) },
           {
-            label: "Genehmigte Kreditsumme",
+            label: "Importe total aprobado",
             valeur: formatMontant(compteurs.volume, settings.devise),
           },
         ].map((s) => (
@@ -188,14 +188,14 @@ export default function TableauDemandes({
           <input
             value={recherche}
             onChange={(e) => setRecherche(e.target.value)}
-            placeholder="Name, E-Mail oder Vorgangsnummer suchen …"
+            placeholder="Buscar por nombre, correo o referencia…"
             className="field pl-11"
-            aria-label="Antrag suchen"
+            aria-label="Buscar solicitud"
           />
         </div>
         <button type="button" onClick={exporterCsv} className="btn-ghost">
           <Download size={15} />
-          Als CSV exportieren
+          Exportar a CSV
         </button>
       </div>
 
@@ -222,11 +222,11 @@ export default function TableauDemandes({
           <span className="grid h-14 w-14 place-items-center rounded-2xl bg-ivory text-crimson">
             <Inbox size={22} />
           </span>
-          <h2 className="mt-5 text-[19px] font-bold">Keine Anträge vorhanden</h2>
+          <h2 className="mt-5 text-[19px] font-bold">No hay solicitudes</h2>
           <p className="mt-2 max-w-[40ch] text-[14.5px] text-ink/55">
             {demandes.length === 0
-              ? "Über die Website eingereichte Anträge erscheinen in dieser Liste."
-              : "Kein Antrag entspricht den Filtern. Erweitern Sie Ihre Suche."}
+              ? "Las solicitudes enviadas desde el sitio aparecerán aquí."
+              : "Ninguna solicitud coincide con los filtros. Amplía la búsqueda."}
           </p>
         </div>
       ) : (
@@ -235,7 +235,7 @@ export default function TableauDemandes({
             <table className="w-full min-w-[820px] border-collapse text-left">
               <thead>
                 <tr className="border-b border-line bg-paper/60">
-                  {["Vorgangsnummer", "Antragstellende Person", "Vorhaben", "Betrag", "Eingegangen am", "Status"].map(
+                  {["Referencia", "Solicitante", "Proyecto", "Importe", "Fecha de recepción", "Estado"].map(
                     (h) => (
                       <th
                         key={h}
@@ -269,7 +269,7 @@ export default function TableauDemandes({
                     <td className="px-5 py-4 text-[14px] text-ink/70">
                       {formatApplicationLabel(d.typePret)}
                       <span className="block font-mono text-[12px] text-ink/45">
-                        {d.duree} Monate
+                        {d.duree} meses
                       </span>
                     </td>
                     <td className="px-5 py-4 font-mono text-[13.5px] font-medium tabular-nums">
@@ -312,7 +312,7 @@ export default function TableauDemandes({
               exit={{ x: "100%" }}
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
               className="fixed inset-y-0 right-0 z-50 w-full max-w-[520px] overflow-y-auto bg-white shadow-lift"
-              aria-label="Antragsdetails"
+              aria-label="Detalles de la solicitud"
             >
               <div className="sticky top-0 flex items-start justify-between gap-4 border-b border-line bg-white px-7 py-5">
                 <div>
@@ -324,7 +324,7 @@ export default function TableauDemandes({
                 <button
                   type="button"
                   onClick={() => setOuvert(null)}
-                  aria-label="Antragsdetails schließen"
+                  aria-label="Cerrar detalles de la solicitud"
                   className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-line transition-colors hover:border-crimson hover:text-crimson"
                 >
                   <X size={16} />
@@ -335,16 +335,16 @@ export default function TableauDemandes({
                 <div className="flex flex-wrap gap-2">
                   <a href={`tel:${ouvert.telephone}`} className="btn-primary">
                     <Phone size={15} />
-                    Anrufen
+                    Llamar
                   </a>
                   <a href={`mailto:${ouvert.email}`} className="btn-ghost">
                     <Mail size={15} />
-                    E-Mail schreiben
+                    Enviar correo
                   </a>
                 </div>
 
                 <section>
-                  <h3 className="eyebrow">Antragsstatus</h3>
+                  <h3 className="eyebrow">Estado de la solicitud</h3>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {(Object.keys(STATUTS) as DemandeStatut[]).map((s) => (
                       <button
@@ -363,15 +363,15 @@ export default function TableauDemandes({
                   </div>
                 </section>
 
-                <Bloc titre="Vorhaben">
-                  <Ligne k="Kreditart" v={formatApplicationLabel(ouvert.typePret)} />
+                <Bloc titre="Proyecto">
+                  <Ligne k="Tipo de préstamo" v={formatApplicationLabel(ouvert.typePret)} />
                   <Ligne
-                    k="Betrag"
+                    k="Importe"
                     v={formatMontant(ouvert.montant, settings.devise)}
                   />
-                  <Ligne k="Laufzeit" v={`${ouvert.duree} Monate`} />
+                  <Ligne k="Plazo" v={`${ouvert.duree} meses`} />
                   <Ligne
-                    k="Geschätzte Monatsrate"
+                    k="Cuota mensual estimada"
                     v={formatMontant(
                       mensualite(ouvert.montant, settings.tauxAnnuel, ouvert.duree),
                       settings.devise
@@ -379,34 +379,34 @@ export default function TableauDemandes({
                   />
                 </Bloc>
 
-                <Bloc titre="Finanzielle Situation">
-                  <Ligne k="Land" v={formatApplicationLabel(ouvert.pays)} />
-                  <Ligne k="Ort" v={ouvert.ville} />
-                  {ouvert.adresse && <Ligne k="Anschrift" v={ouvert.adresse} />}
-                  <Ligne k="Wohnsituation" v={formatApplicationLabel(ouvert.logement)} />
-                  <Ligne k="Berufliche Situation" v={formatApplicationLabel(ouvert.situationPro)} />
+                <Bloc titre="Situación económica">
+                  <Ligne k="País" v={formatApplicationLabel(ouvert.pays)} />
+                  <Ligne k="Localidad" v={ouvert.ville} />
+                  {ouvert.adresse && <Ligne k="Dirección" v={ouvert.adresse} />}
+                  <Ligne k="Situación de vivienda" v={formatApplicationLabel(ouvert.logement)} />
+                  <Ligne k="Situación laboral" v={formatApplicationLabel(ouvert.situationPro)} />
                   <Ligne
-                    k="Monatliches Einkommen"
+                    k="Ingresos mensuales"
                     v={formatMontant(ouvert.revenuMensuel, settings.devise)}
                   />
-                  <Ligne k="Familienstand" v={formatApplicationLabel(ouvert.situationFamiliale)} />
+                  <Ligne k="Estado civil" v={formatApplicationLabel(ouvert.situationFamiliale)} />
                 </Bloc>
 
-                <Bloc titre="Kontaktdaten">
-                  <Ligne k="Telefon" v={ouvert.telephone} />
-                  <Ligne k="E-Mail" v={ouvert.email} />
+                <Bloc titre="Datos de contacto">
+                  <Ligne k="Teléfono" v={ouvert.telephone} />
+                  <Ligne k="Correo electrónico" v={ouvert.email} />
                   {ouvert.dateNaissance && (
-                    <Ligne k="Geburtsdatum" v={ouvert.dateNaissance.split("-").reverse().join(".")} />
+                    <Ligne k="Fecha de nacimiento" v={ouvert.dateNaissance.split("-").reverse().join(".")} />
                   )}
                   {ouvert.nationalite && (
-                    <Ligne k="Staatsangehörigkeit" v={ouvert.nationalite} />
+                    <Ligne k="Nacionalidad" v={ouvert.nationalite} />
                   )}
-                  <Ligne k="Eingegangen am" v={formatDate(ouvert.createdAt)} />
+                  <Ligne k="Fecha de recepción" v={formatDate(ouvert.createdAt)} />
                 </Bloc>
 
                 {ouvert.message && (
                   <section>
-                    <h3 className="eyebrow">Nachricht zum Antrag</h3>
+                    <h3 className="eyebrow">Mensaje sobre la solicitud</h3>
                     <p className="mt-3 whitespace-pre-line rounded-xl bg-paper p-4 text-[14px] leading-relaxed text-ink/75">
                       {ouvert.message}
                     </p>
@@ -414,17 +414,17 @@ export default function TableauDemandes({
                 )}
 
                 <section>
-                  <h3 className="eyebrow">Interne Notiz</h3>
+                  <h3 className="eyebrow">Nota interna</h3>
                   <textarea
                     rows={4}
                     value={note}
                     onChange={(e) => setNote(e.target.value)}
                     onBlur={() => enregistrerNote(ouvert.id)}
                     className="field mt-3 resize-none"
-                    placeholder="Gesprächsnotiz, fehlende Unterlagen oder nächste Schritte …"
+                    placeholder="Conversación, documentos pendientes o próximos pasos…"
                   />
                   <p className="mt-2 text-[12px] text-ink/45">
-                    Wird beim Verlassen des Felds automatisch gespeichert.
+                    Se guarda automáticamente al salir del campo.
                   </p>
                 </section>
 
@@ -435,7 +435,7 @@ export default function TableauDemandes({
                   className="flex items-center gap-2 text-[13.5px] font-medium text-red-700 transition-opacity hover:opacity-70 disabled:cursor-wait disabled:opacity-50"
                 >
                   <Trash2 size={15} />
-                  {suppressionEnCours ? "Wird gelöscht …" : "Antrag löschen"}
+                  {suppressionEnCours ? "Eliminando…" : "Eliminar solicitud"}
                 </button>
                 {erreurSuppression && (
                   <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-[13px] text-red-800">

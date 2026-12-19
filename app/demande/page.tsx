@@ -9,15 +9,15 @@ import { getSettings } from "@/lib/store";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Kreditantrag stellen",
+  title: "Solicitar un préstamo",
   description:
-    "Stellen Sie Ihren Finanzierungsantrag online in wenigen Schritten und erhalten Sie innerhalb von 24 Arbeitsstunden eine vorläufige Rückmeldung.",
+    "Solicita financiación en línea en pocos pasos y recibe una primera respuesta en 24 horas laborables.",
 };
 
 const REPERES = [
-  { Icon: Clock, texte: "Etwa 5 Minuten" },
-  { Icon: FileText, texte: "3 Nachweise" },
-  { Icon: ShieldCheck, texte: "Verschlüsselte Daten" },
+  { Icon: Clock, texte: "Unos 5 minutos" },
+  { Icon: FileText, texte: "3 documentos" },
+  { Icon: ShieldCheck, texte: "Datos cifrados" },
 ];
 
 export default async function DemandePage() {
@@ -30,12 +30,12 @@ export default async function DemandePage() {
         <div className="grid-paper pointer-events-none absolute inset-x-0 top-0 h-[340px] [mask-image:linear-gradient(black,transparent)]" />
         <div className="container-page relative py-12 lg:py-16">
           <div className="max-w-[52ch]">
-            <p className="eyebrow">Ihr Kreditantrag</p>
+            <p className="eyebrow">Tu solicitud de préstamo</p>
             <h1 className="mt-3 text-[36px] font-bold leading-[1.08] sm:text-[46px]">
-              Stellen Sie Ihren Antrag online.
+              Envía tu solicitud en línea.
             </h1>
             <p className="mt-5 text-[16px] leading-relaxed text-ink/65">
-              Stellen Sie Ihren Antrag unverbindlich. Nach dem Absenden erhalten Sie eine Vorgangsnummer und anschließend einen Rückruf.
+              Solicita financiación sin compromiso. Al enviar el formulario recibirás un número de referencia y después te llamaremos.
             </p>
           </div>
 

@@ -7,6 +7,6 @@ export function hasSupabaseConfig() {
 export function getSupabase() {
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !key) throw new Error("Die Supabase-Serverkonfiguration fehlt.");
+  if (!url || !key) throw new Error("Falta la configuración del servidor de Supabase.");
   return createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
 }

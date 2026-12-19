@@ -36,13 +36,13 @@ function blobStore() {
 }
 
 export const DEFAULT_SETTINGS: Settings = {
-  societe: "FinanzDirekt",
-  baseline: "Online-Kreditvermittlung",
+  societe: "IberCapital",
+  baseline: "Financiamos tus proyectos, impulsamos tu futuro.",
   email: "",
-  telephone: "",
+  telephone: "+33773008596",
   whatsapp: "",
-  adresse: "Deutschland",
-  horaires: "Montag bis Freitag, 8–18 Uhr",
+  adresse: "España",
+  horaires: "De lunes a viernes, de 8:00 a 18:00",
   facebook: "",
   linkedin: "",
   youtube: "",
@@ -211,11 +211,13 @@ function normalizeSettings(stored: unknown): Settings {
     }
   }
   settings.societe = DEFAULT_SETTINGS.societe;
-  if (settings.baseline === "Courtier en crédit en ligne") settings.baseline = DEFAULT_SETTINGS.baseline;
-  if (settings.adresse === "District de Sükhbaatar, Oulan-Bator, Mongolie") settings.adresse = DEFAULT_SETTINGS.adresse;
-  if (settings.horaires === "Lundi au vendredi, 8h – 18h") settings.horaires = DEFAULT_SETTINGS.horaires;
+  if (!settings.baseline.trim() || ["Intermediación de crédito en línea", "Online-Kreditvermittlung", "Courtier en crédit en ligne"].includes(settings.baseline)) {
+    settings.baseline = DEFAULT_SETTINGS.baseline;
+  }
+  if (settings.adresse === "Deutschland" || settings.adresse === "District de Sükhbaatar, Oulan-Bator, Mongolie") settings.adresse = DEFAULT_SETTINGS.adresse;
+  if (settings.horaires === "Montag bis Freitag, 8–18 Uhr" || settings.horaires === "Lundi au vendredi, 8h – 18h") settings.horaires = DEFAULT_SETTINGS.horaires;
   if (settings.email === "contact@finora.mn") settings.email = "";
-  if (settings.telephone === "+30 210 000 0000") settings.telephone = "";
+  if (!settings.telephone.trim() || settings.telephone === "+30 210 000 0000") settings.telephone = DEFAULT_SETTINGS.telephone;
   if (settings.whatsapp === "+30 210 000 0000") settings.whatsapp = "";
   if (settings.facebook === "https://facebook.com/") settings.facebook = "";
   if (settings.linkedin === "https://linkedin.com/") settings.linkedin = "";
@@ -250,7 +252,7 @@ export async function getPublicSettings(): Promise<Settings> {
     const code = error && typeof error === "object" && "code" in error
       ? String(error.code).replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 60)
       : "storage_unavailable";
-    console.error("Die Einstellungen konnten nicht geladen werden:", code);
+    console.error("No se ha podido cargar la configuración:", code);
     return { ...DEFAULT_SETTINGS };
   }
 }

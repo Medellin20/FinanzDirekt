@@ -9,9 +9,9 @@ import { getPublicSettings } from "@/lib/store";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Kontakt",
+  title: "Contacto",
   description:
-    "Kontaktieren Sie uns per Telefon, E-Mail oder WhatsApp. Wir antworten innerhalb von 24 Arbeitsstunden.",
+    "Contacta por teléfono, correo electrónico o WhatsApp. Respondemos en un plazo de 24 horas laborables.",
 };
 
 export default async function ContactPage() {
@@ -20,7 +20,7 @@ export default async function ContactPage() {
   const canaux = [
     {
       Icon: Phone,
-      label: "Telefon",
+      label: "Teléfono",
       valeur: settings.telephone,
       href: `tel:${settings.telephone.replace(/\s/g, "")}`,
     },
@@ -32,7 +32,7 @@ export default async function ContactPage() {
     },
     {
       Icon: Mail,
-      label: "E-Mail",
+      label: "Correo electrónico",
       valeur: settings.email,
       href: `mailto:${settings.email}`,
     },
@@ -45,17 +45,17 @@ export default async function ContactPage() {
         <div className="grid-paper pointer-events-none absolute inset-x-0 top-0 h-[320px] [mask-image:linear-gradient(black,transparent)]" />
         <section className="container-page relative py-12 lg:py-16">
           <Reveal>
-            <p className="eyebrow">Kontakt aufnehmen</p>
+            <p className="eyebrow">Contacto</p>
             <h1 className="mt-3 max-w-[20ch] text-[38px] font-bold leading-[1.06] sm:text-[48px]">
-              Sprechen Sie direkt mit unserer Beratung.
+              Habla con un asesor.
             </h1>
             <p className="mt-6 max-w-[52ch] text-[16.5px] leading-relaxed text-ink/70">
-              Stellen Sie Ihre Fragen vor der Antragstellung. Das Gespräch ist unverbindlich.
+              Resuelve tus dudas antes de enviar la solicitud. La consulta es sin compromiso.
             </p>
           </Reveal>
 
           <div className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-            {canaux.length === 0 && <p className="text-ink/70">Direkte Kontaktdaten sind derzeit nicht verfügbar.</p>}
+            {canaux.length === 0 && <p className="text-ink/70">Los datos de contacto no están disponibles en este momento.</p>}
             {canaux.map((c, i) => (
               <Reveal key={c.label} delay={i * 0.08}>
                 <a
@@ -85,7 +85,7 @@ export default async function ContactPage() {
                   <MapPin size={20} />
                 </span>
                 <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.16em] text-ink/45">
-                  Anschrift
+                  Dirección
                 </p>
                 <p className="mt-2 text-[16px] font-semibold">
                   {settings.adresse}
@@ -96,7 +96,7 @@ export default async function ContactPage() {
                   <Clock size={20} />
                 </span>
                 <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.16em] text-ink/45">
-                  Erreichbarkeit
+                  Horario de atención
                 </p>
                 <p className="mt-2 text-[16px] font-semibold">
                   {settings.horaires}
@@ -109,14 +109,14 @@ export default async function ContactPage() {
             <div className="mt-5 flex flex-col items-start justify-between gap-6 rounded-card bg-crimson px-8 py-9 text-ivory sm:flex-row sm:items-center">
               <div>
                 <h2 className="text-[22px] font-bold">
-                  Möchten Sie direkt einen Antrag stellen?
+                  ¿Quieres solicitar financiación ahora?
                 </h2>
                 <p className="mt-2 max-w-[48ch] text-[14.5px] text-ivory/70">
-                  Reichen Sie Ihren Antrag ein. Wir rufen Sie mit einem konkreten Finanzierungsvorschlag zurück.
+                  Envía tu solicitud y te llamaremos con una propuesta de financiación.
                 </p>
               </div>
               <Link href="/demande" className="btn-accent shrink-0">
-                Kreditantrag stellen
+                Solicitar un préstamo
                 <ArrowRight size={17} />
               </Link>
             </div>

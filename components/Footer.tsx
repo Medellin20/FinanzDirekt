@@ -27,14 +27,14 @@ export default function Footer({ settings }: { settings: Settings }) {
               aria-hidden
               className="grid h-9 w-9 place-items-center rounded-[10px] bg-ivory font-display text-[17px] font-bold text-crimson-deep"
             >
-              F
+              I
             </span>
             <span className="font-display text-[19px] font-bold">
               {settings.societe}
             </span>
           </div>
           <p className="mt-4 max-w-sm text-[14.5px] leading-relaxed text-ivory/70">
-            {settings.baseline}. Wir bereiten Ihren Antrag vor und begleiten Sie bis zur Auszahlung.
+            {settings.baseline}
           </p>
           {reseaux.length > 0 && (
             <div className="mt-6 flex gap-2.5">
@@ -56,7 +56,7 @@ export default function Footer({ settings }: { settings: Settings }) {
 
         <div>
           <h3 className="font-mono text-[11px] uppercase tracking-[0.18em] text-amber">
-            Finanzierungen
+            Opciones de financiación
           </h3>
           <ul className="mt-5 space-y-3 text-[14.5px] text-ivory/75">
             {SOLUTIONS.map((s) => (
@@ -71,7 +71,7 @@ export default function Footer({ settings }: { settings: Settings }) {
             ))}
             <li>
               <Link href="/demande" className="transition-colors hover:text-amber">
-                Kreditantrag stellen
+                Solicitar un préstamo
               </Link>
             </li>
           </ul>
@@ -79,7 +79,7 @@ export default function Footer({ settings }: { settings: Settings }) {
 
         <div>
           <h3 className="font-mono text-[11px] uppercase tracking-[0.18em] text-amber">
-            Kontakt
+            Contacto
           </h3>
           <ul className="mt-5 space-y-4 text-[14.5px] text-ivory/75">
             {settings.telephone && (
@@ -120,10 +120,10 @@ export default function Footer({ settings }: { settings: Settings }) {
       <div className="border-t border-ivory/12">
         <div className="container-page flex flex-col items-start justify-between gap-3 py-6 text-[13px] text-ivory/50 sm:flex-row sm:items-center">
           <p>
-            © {new Date().getFullYear()} {settings.societe}. Alle Rechte vorbehalten.
+            © {new Date().getFullYear()} {settings.societe}. Todos los derechos reservados.
           </p>
           <p className="font-mono text-[12px]">
-            Unverbindlicher Zinssatz {formatZins(settings.tauxAnnuel)} · Ein Kredit verpflichtet zur Rückzahlung.
+            Tipo de interés orientativo {formatZins(settings.tauxAnnuel)} · Un préstamo implica la obligación de devolver el dinero.
           </p>
         </div>
       </div>

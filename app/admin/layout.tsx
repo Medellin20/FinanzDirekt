@@ -5,7 +5,7 @@ import { getPublicSettings } from "@/lib/store";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Verwaltung",
+  title: "Administración",
   robots: { index: false, follow: false },
 };
 

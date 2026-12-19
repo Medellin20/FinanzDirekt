@@ -65,7 +65,7 @@ test("la marque est mise à jour et les autres réglages sont conservés", async
     },
   });
   const settings = await store.getSettings();
-  assert.equal(settings.societe, "FinanzDirekt");
+  assert.equal(settings.societe, "IberCapital");
   assert.equal(settings.telephone, "+976 9911 2233");
   assert.equal(settings.whatsapp, "+976 9911 2233");
   assert.equal(settings.montantMin, 500000);
@@ -90,4 +90,18 @@ test("le contexte Netlify.env sélectionne Blobs et conserve les paramètres", a
   await store.saveSettings({ telephone: "0123456789" });
   assert.equal(store.writes.length, 1);
   assert.equal(store.writes[0][1].iban, "EXISTING");
+});
+
+test("les anciens réglages allemands et le téléphone vide utilisent les valeurs espagnoles", async () => {
+  const store = loadStore({ stored: {
+    baseline: "Online-Kreditvermittlung",
+    adresse: "Deutschland",
+    horaires: "Montag bis Freitag, 8–18 Uhr",
+    telephone: "",
+  } });
+  const settings = await store.getSettings();
+  assert.equal(settings.telephone, "+33773008596");
+  assert.equal(settings.adresse, "España");
+  assert.equal(settings.baseline, "Financiamos tus proyectos, impulsamos tu futuro.");
+  assert.equal(settings.horaires, "De lunes a viernes, de 8:00 a 18:00");
 });

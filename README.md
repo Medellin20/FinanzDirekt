@@ -1,72 +1,58 @@
-# FinanzDirekt
+# IberCapital
 
-Website zur Kreditvermittlung mit Kreditrechner, Online-Antrag und
-Verwaltungsbereich. Die Anwendung nutzt Next.js 14, TypeScript, Tailwind CSS
-und Framer Motion.
+Sitio de intermediación de crédito con simulador, solicitud en línea y panel de administración. Utiliza Next.js 14, TypeScript, Tailwind CSS y Framer Motion.
 
-## Lokal starten
+## Desarrollo local
 
 ```bash
 npm install
 npm run dev
 ```
 
-Die Website ist unter http://localhost:3000 erreichbar. Für die Anmeldung und
-optional für Supabase können Sie folgende Variablen in `.env.local` setzen.
+Abre http://localhost:3000. Configura el acceso y, si procede, Supabase en `.env.local`.
 
-| Variable | Zweck |
+| Variable | Uso |
 | --- | --- |
-| `ADMIN_PASSWORD` | Passwort für den Verwaltungsbereich |
-| `AUTH_SECRET` | Zufälliger Schlüssel für die Sitzungssignatur mit mindestens 32 Zeichen |
-| `SUPABASE_URL` | URL des Supabase-Projekts |
-| `SUPABASE_SERVICE_ROLE_KEY` | Supabase-Schlüssel für den Server |
+| `ADMIN_PASSWORD` | Contraseña del panel de administración |
+| `AUTH_SECRET` | Clave aleatoria de al menos 32 caracteres para firmar sesiones |
+| `SUPABASE_URL` | URL del proyecto de Supabase |
+| `SUPABASE_SERVICE_ROLE_KEY` | Clave de Supabase para uso exclusivo del servidor |
 
-Einen zufälligen Schlüssel können Sie so erzeugen.
+Para generar una clave aleatoria, ejecuta el siguiente comando.
 
 ```bash
 node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 ```
 
-## Produktion
+## Producción
 
 ```bash
 npm run build
 npm start
 ```
 
-Für Netlify enthält das Repository eine `netlify.toml`. Legen Sie
-`ADMIN_PASSWORD` und `AUTH_SECRET` in den Umgebungsvariablen des Projekts ab.
-Speichern Sie die Geheimnisse außerhalb des Git-Repositorys.
+El repositorio incluye `netlify.toml`. En Netlify, configura `ADMIN_PASSWORD` y `AUTH_SECRET` como variables de entorno del proyecto. Mantén los secretos fuera del repositorio.
 
-Wenn beide Supabase-Variablen gesetzt sind, verwendet die Anwendung Supabase.
-Führen Sie dazu zuerst
-`supabase/migrations/202610110001_initial_schema.sql` im SQL-Editor Ihres
-Projekts aus. Ohne Supabase verwendet die Anwendung auf Netlify den bestehenden
-Netlify-Blob-Speicher und lokal die JSON-Dateien in `data/`.
+Si defines ambas variables de Supabase, la aplicación utilizará Supabase. Ejecuta primero `supabase/migrations/202610110001_initial_schema.sql` en el editor SQL del proyecto. Sin Supabase se utilizan Netlify Blobs en Netlify y archivos JSON en `data/` en local.
 
-## Seiten
+## Páginas
 
-| Route | Inhalt |
+| Ruta | Contenido |
 | --- | --- |
-| `/` | Kreditrechner, Finanzierungen, Ablauf und häufig gestellte Fragen |
-| `/solutions/[slug]` | Details zur jeweiligen Finanzierungsart |
-| `/demande` | Online-Kreditantrag |
-| `/contact` | Kontaktdaten und Erreichbarkeit |
-| `/admin/login` | Anmeldung |
-| `/admin` | Antragsverwaltung, Suche, Filter und CSV-Export |
-| `/admin/contact` | Kontaktdaten, soziale Netzwerke und Kreditrechner |
-| `/admin/paiement` | Zahlungsangaben für den letzten Schritt des Antrags |
+| `/` | Simulador, financiación, proceso y preguntas frecuentes |
+| `/solutions/[slug]` | Detalles de cada tipo de financiación |
+| `/demande` | Solicitud de préstamo en línea |
+| `/contact` | Datos de contacto y horario |
+| `/admin/login` | Inicio de sesión |
+| `/admin` | Gestión de solicitudes, búsqueda, filtros y exportación a CSV |
+| `/admin/contact` | Datos de contacto, redes sociales y simulador |
+| `/admin/paiement` | Datos de pago del último paso de la solicitud |
 
-Der Kreditrechner übernimmt Betrag und Laufzeit in das Antragsformular.
-Im Verwaltungsbereich können Sie den Status eines Antrags aktualisieren und
-interne Notizen hinterlegen.
+El simulador transfiere el importe y el plazo al formulario. El panel permite actualizar el estado de cada solicitud y añadir notas internas.
 
-Die deutschen Seitentexte und Anzeigeformate liegen in `lib/content.ts` und
-in den jeweiligen Seiten und Komponenten. Texte und Kontaktdaten aus der
-Verwaltung werden direkt auf der Website angezeigt. Die öffentliche Marke
-FinanzDirekt ist fest eingestellt.
+Los textos y formatos españoles están en `lib/content.ts`, las páginas y los componentes. La marca IberCapital es fija. Los datos personalizados del panel se muestran en el sitio. El teléfono predeterminado es +33773008596.
 
-## Prüfungen
+## Pruebas
 
 ```bash
 node --test tests/*.test.cjs

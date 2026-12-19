@@ -10,16 +10,16 @@ const openSans = Open_Sans({
 
 export const metadata: Metadata = {
   title: {
-    default: "FinanzDirekt",
-    template: "%s · FinanzDirekt",
+    default: "IberCapital",
+    template: "%s · IberCapital",
   },
   description:
-    "Berechnen Sie Ihre Kreditrate und stellen Sie Ihren Antrag online. FinanzDirekt vermittelt Privatkredite, Geschäftskredite und Immobilienfinanzierungen.",
+    "Calcula tu cuota y solicita financiación en línea. IberCapital ofrece servicios de intermediación para préstamos personales, profesionales e hipotecarios.",
   openGraph: {
-    title: "FinanzDirekt",
+    title: "IberCapital",
     description:
-      "Berechnen Sie Ihre Rate und stellen Sie Ihren Finanzierungsantrag online.",
-    locale: "de_DE",
+      "Calcula tu cuota y solicita financiación en línea.",
+    locale: "es_ES",
     type: "website",
   },
 };
@@ -31,7 +31,7 @@ export default function RootLayout({
 }) {
   return (
     <html
-      lang="de-DE"
+      lang="es-ES"
       className={openSans.variable}
     >
       <body>{children}</body>

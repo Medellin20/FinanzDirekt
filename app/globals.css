@@ -13,6 +13,7 @@
 
   body {
     @apply bg-paper text-ink font-sans antialiased;
+    background-image: url("/azulejo.svg"), linear-gradient(115deg, #fff9ec, #ffedcc);
   }
 
   ::selection {
@@ -47,7 +48,7 @@
   }
 
   .flag-edge {
-    border-image: linear-gradient(to right, #211d1e 33.33%, #a5222e 33.33% 66.67%, #e8b34e 66.67%) 1;
+    border-image: linear-gradient(to right, #aa151b 25%, #ffbc00 25% 75%, #aa151b 75%) 1;
   }
 
   .editorial-heading {
@@ -56,10 +57,18 @@
   }
 
   .hero-surface {
-    background-color: #211d1e;
-    background-image:
-      linear-gradient(120deg, transparent 60%, rgba(165, 34, 46, 0.22)),
-      radial-gradient(ellipse at 95% 100%, rgba(232, 179, 78, 0.14), transparent 45%);
+    background:
+      linear-gradient(100deg, #340914fa 4%, #580e1ee6 39%, #841b2580 78%, #600f1c36),
+      url("/cordoba.svg") center bottom / auto 100% repeat-x,
+      #811a28;
+  }
+
+  @media (max-width: 1023px) {
+    .hero-surface {
+      background-size: cover, auto 740px, auto;
+      background-position: center, center top, center;
+      background-image: linear-gradient(#490818b8, #530e1ae8 650px), url("/cordoba.svg"), none;
+    }
   }
 
   .eyebrow {
@@ -94,15 +103,8 @@
     @apply w-full rounded-xl border border-line bg-white px-4 py-3 text-[15px] text-ink outline-none transition-colors placeholder:text-ink/35 focus:border-crimson;
   }
 
-  /* Trame « papier millimétré » : rappel des tableaux d'amortissement */
   .grid-paper {
-    background-image: linear-gradient(
-        to right,
-        rgba(92, 57, 44, 0.07) 1px,
-        transparent 1px
-      ),
-      linear-gradient(to bottom, rgba(92, 57, 44, 0.07) 1px, transparent 1px);
-    background-size: 32px 32px;
+    background-image: radial-gradient(ellipse at top right, rgb(255 188 0 / 18%), transparent 60%);
   }
 }
 

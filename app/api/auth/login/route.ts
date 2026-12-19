@@ -11,7 +11,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         error:
-          "Für die Verwaltung ist kein Passwort eingerichtet. Legen Sie ADMIN_PASSWORD in .env.local fest.",
+          "Configura la contraseña de administración mediante ADMIN_PASSWORD en .env.local.",
       },
       { status: 500 }
     );
@@ -21,7 +21,7 @@ export async function POST(request: NextRequest) {
     // Léger délai : limite les tentatives automatisées
     await new Promise((r) => setTimeout(r, 600));
     return NextResponse.json(
-      { error: "Falsches Passwort." },
+      { error: "Contraseña incorrecta." },
       { status: 401 }
     );
   }

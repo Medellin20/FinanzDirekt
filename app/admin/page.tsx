@@ -12,10 +12,10 @@ export default async function AdminDemandesPage() {
   return (
     <>
       <div className="mb-8">
-        <p className="eyebrow">Antragsverwaltung</p>
-        <h1 className="mt-2 text-[30px] font-bold">Eingegangene Anträge</h1>
+        <p className="eyebrow">Gestión de solicitudes</p>
+        <h1 className="mt-2 text-[30px] font-bold">Solicitudes recibidas</h1>
         <p className="mt-2 max-w-[56ch] text-[15px] text-ink/60">
-          Klicken Sie auf eine Zeile, um den Antrag zu öffnen, seinen Status zu ändern und den Kontakt mit der antragstellenden Person zu dokumentieren.
+          Haz clic en una fila para abrir la solicitud, cambiar su estado y registrar las conversaciones con el solicitante.
         </p>
       </div>
       <TableauDemandes initiales={demandes} settings={settings} />

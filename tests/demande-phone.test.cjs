@@ -78,5 +78,5 @@ test("l'inscription refuse seulement un numéro vide", async () => {
   const response = await route.POST(request("   "));
 
   assert.equal(response.init.status, 400);
-  assert.equal(response.body.error, "Eine Telefonnummer ist erforderlich.");
+  assert.equal(response.body.error, "El número de teléfono es obligatorio.");
 });

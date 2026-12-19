@@ -41,11 +41,11 @@ export default function Simulateur({ settings }: { settings: Settings }) {
     <div className="card overflow-hidden border-t-4 border-t-amber">
       <div className="flex items-center justify-between gap-4 border-b border-line bg-ivory px-6 py-4 sm:px-7">
         <div>
-          <p className="eyebrow">Kreditrechner</p>
-          <p className="mt-1 text-[15px] font-semibold">Berechnen Sie Ihre voraussichtliche Monatsrate</p>
+          <p className="eyebrow">Simulador de préstamos</p>
+          <p className="mt-1 text-[15px] font-semibold">Calcula tu cuota mensual estimada</p>
         </div>
         <span className="rounded-pill bg-ivory px-3 py-1.5 font-mono text-[12px] font-semibold text-crimson-deep">
-          {formatZins(settings.tauxAnnuel)} p. a.
+          {formatZins(settings.tauxAnnuel)} anual
         </span>
       </div>
 
@@ -53,7 +53,7 @@ export default function Simulateur({ settings }: { settings: Settings }) {
         <div>
           <div className="mb-3 flex items-end justify-between gap-4">
             <label htmlFor="sim-montant" className="text-[13px] font-semibold text-ink/70">
-              Kreditbetrag
+              Importe del préstamo
             </label>
             <output
               htmlFor="sim-montant"
@@ -80,13 +80,13 @@ export default function Simulateur({ settings }: { settings: Settings }) {
         <div>
           <div className="mb-3 flex items-end justify-between gap-4">
             <label htmlFor="sim-duree" className="text-[13px] font-semibold text-ink/70">
-              Laufzeit
+              Plazo
             </label>
             <output
               htmlFor="sim-duree"
               className="font-mono text-[17px] font-semibold tabular-nums"
             >
-              {duree} Monate
+              {duree} meses
             </output>
           </div>
           <input
@@ -99,14 +99,14 @@ export default function Simulateur({ settings }: { settings: Settings }) {
             onChange={(e) => setDuree(Number(e.target.value))}
           />
           <div className="mt-2 flex justify-between font-mono text-[11px] text-ink/40">
-            <span>{settings.dureeMin} Monate</span>
-            <span>{settings.dureeMax} Monate</span>
+            <span>{settings.dureeMin} meses</span>
+            <span>{settings.dureeMax} meses</span>
           </div>
         </div>
 
         <div className="estimate-light rounded-xl bg-crimson-deep border-l-4 border-amber px-6 py-6 text-ivory">
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-amber">
-            Geschätzte Monatsrate
+            Cuota mensual estimada
           </p>
           <motion.p
             key={Math.round(paiement)}
@@ -122,7 +122,7 @@ export default function Simulateur({ settings }: { settings: Settings }) {
             <div
               className="flex h-2 overflow-hidden rounded-full bg-ivory/15"
               role="img"
-              aria-label={`Aufteilung: ${partCapital} % Darlehensbetrag, ${100 - partCapital} % Zinsen`}
+              aria-label={`Desglose: ${partCapital} % de capital, ${100 - partCapital} % de intereses`}
             >
               <motion.span
                 className="bg-ivory"
@@ -133,22 +133,22 @@ export default function Simulateur({ settings }: { settings: Settings }) {
             </div>
             <div className="mt-3 flex flex-wrap justify-between gap-x-6 gap-y-2 font-mono text-[12px]">
               <span className="text-ivory/70">
-                Darlehensbetrag&nbsp;· {formatMontant(montant, settings.devise)}
+                Capital&nbsp;· {formatMontant(montant, settings.devise)}
               </span>
               <span className="text-amber">
-                Zinsen&nbsp;· {formatMontant(cout, settings.devise)}
+                Intereses&nbsp;· {formatMontant(cout, settings.devise)}
               </span>
             </div>
           </div>
         </div>
 
         <button type="button" onClick={continuer} className="btn-accent w-full">
-          Mit diesem Betrag fortfahren
+          Continuar con este importe
           <ArrowRight size={17} />
         </button>
 
         <p className="text-center text-[12px] leading-relaxed text-ink/45">
-          Unverbindliche Schätzung ohne Versicherung und Bearbeitungsgebühren. Die endgültigen Konditionen stehen im Kreditangebot.
+          Estimación orientativa sin seguros ni gastos de gestión. Las condiciones definitivas figuran en la oferta de préstamo.
         </p>
       </div>
     </div>

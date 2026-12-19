@@ -23,10 +23,10 @@ export default function FormulairePaiement({ initiales }: { initiales: Settings 
     setResult(null);
     try {
       await enregistrerParametres({ titulaireRib: titulaire, rib, iban, bic, paymentLink: lien, paymentDisplay: affichage, fraisDossier: frais });
-      setResult({ ok: true, text: "Zahlungsdaten gespeichert." });
+      setResult({ ok: true, text: "Datos de pago guardados." });
       router.refresh();
     } catch (error) {
-      setResult({ ok: false, text: error instanceof Error ? error.message : "Speichern fehlgeschlagen." });
+      setResult({ ok: false, text: error instanceof Error ? error.message : "No se han podido guardar los cambios." });
     } finally {
       setBusy(false);
     }
@@ -34,34 +34,34 @@ export default function FormulairePaiement({ initiales }: { initiales: Settings 
 
   return (
     <section className="card max-w-2xl p-6 sm:p-8">
-      <h2 className="text-[19px] font-bold">Zahlungsdaten im öffentlichen Antragsformular</h2>
-      <p className="mt-2 text-sm leading-relaxed text-ink/60">Wählen Sie, ob im letzten Schritt des Formulars die Bankverbindung oder der Zahlungslink angezeigt wird.</p>
+      <h2 className="text-[19px] font-bold">Datos de pago del formulario público</h2>
+      <p className="mt-2 text-sm leading-relaxed text-ink/60">Elige si quieres mostrar los datos bancarios o el enlace de pago en el último paso del formulario.</p>
       <div className="mt-6 grid gap-5">
         <fieldset className="rounded-xl border border-line p-4">
-          <legend className="px-1 text-[13px] font-semibold text-ink/70">Anzeige im Antragsformular</legend>
+          <legend className="px-1 text-[13px] font-semibold text-ink/70">Contenido del formulario</legend>
           <div className="mt-2 grid gap-3 sm:grid-cols-2">
             <label className="flex cursor-pointer items-center gap-2 rounded-lg bg-paper px-3 py-3 text-sm">
               <input type="radio" name="payment-display" checked={affichage === "bank"} onChange={() => setAffichage("bank")} />
-              IBAN und BIC anzeigen
+              Mostrar IBAN y BIC
             </label>
             <label className="flex cursor-pointer items-center gap-2 rounded-lg bg-paper px-3 py-3 text-sm">
               <input type="radio" name="payment-display" checked={affichage === "link"} onChange={() => setAffichage("link")} />
-              Zahlungslink anzeigen
+              Mostrar enlace de pago
             </label>
           </div>
         </fieldset>
-        <Field label="Bearbeitungsgebühren (EUR)" type="number" min="0" step="0.01" value={frais} onChange={setFrais} />
-        <Field label="Kontoinhaber" value={titulaire} onChange={setTitulaire} />
-        <Field label="IBAN" value={iban} onChange={setIban} placeholder="z. B. DE…" autoComplete="off" />
-        <Field label="BIC / SWIFT" value={bic} onChange={setBic} placeholder="z. B. ABCDDEFF" autoComplete="off" />
+        <Field label="Gastos de gestión (EUR)" type="number" min="0" step="0.01" value={frais} onChange={setFrais} />
+        <Field label="Titular de la cuenta" value={titulaire} onChange={setTitulaire} />
+        <Field label="IBAN" value={iban} onChange={setIban} placeholder="Ej. ES…" autoComplete="off" />
+        <Field label="BIC / SWIFT" value={bic} onChange={setBic} placeholder="Ej. ABCDESMM" autoComplete="off" />
         <div>
-          <label className="field-label" htmlFor="rib-admin">Weitere Bankdaten (optional)</label>
-          <textarea id="rib-admin" rows={3} value={rib} onChange={(e) => setRib(e.target.value)} className="field resize-y" placeholder="IBAN und Angaben zur Bankverbindung" />
+          <label className="field-label" htmlFor="rib-admin">Otros datos bancarios (opcional)</label>
+          <textarea id="rib-admin" rows={3} value={rib} onChange={(e) => setRib(e.target.value)} className="field resize-y" placeholder="IBAN y datos bancarios" />
         </div>
-        <Field label="Zahlungslink (optional)" type="url" value={lien} onChange={setLien} placeholder="https://…" />
+        <Field label="Enlace de pago (opcional)" type="url" value={lien} onChange={setLien} placeholder="https://…" />
       </div>
       <button type="button" onClick={enregistrer} disabled={busy} className="btn-primary mt-6">
-        <Save size={16} />{busy ? "Wird gespeichert …" : "Zahlungsdaten speichern"}
+        <Save size={16} />{busy ? "Guardando…" : "Guardar datos de pago"}
       </button>
       {result && <p role="status" className={`mt-4 flex items-start gap-2 rounded-xl px-4 py-3 text-sm ${result.ok ? "bg-ivory text-crimson-deep" : "bg-red-50 text-red-800"}`}>
         {result.ok ? <Check size={16} /> : <CircleAlert size={16} />}{result.text}

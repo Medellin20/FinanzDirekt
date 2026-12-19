@@ -3,7 +3,7 @@ import type { DemandeStatut } from "./types";
 /* ---------- Formatage & calculs financiers ---------- */
 
 export function formatMontant(value: number, _devise = "EUR") {
-  return new Intl.NumberFormat("de-DE", {
+  return new Intl.NumberFormat("es-ES", {
     style: "currency",
     currency: "EUR",
     maximumFractionDigits: 0,
@@ -11,15 +11,15 @@ export function formatMontant(value: number, _devise = "EUR") {
 }
 
 export function formatZins(value: number) {
-  return new Intl.NumberFormat("de-DE", {
+  return new Intl.NumberFormat("es-ES", {
     style: "percent",
     maximumFractionDigits: 4,
   }).format(value / 100);
 }
 
 export function formatDate(iso: string) {
-  return new Date(iso).toLocaleString("de-DE", {
-    timeZone: "Europe/Berlin",
+  return new Date(iso).toLocaleString("es-ES", {
+    timeZone: "Europe/Madrid",
     day: "2-digit",
     month: "short",
     year: "numeric",
@@ -43,38 +43,63 @@ export function coutTotal(capital: number, tauxAnnuel: number, mois: number) {
 /* ---------- Référentiels de formulaire ---------- */
 
 export const TYPES_PRET = [
-  "Privatkredit",
-  "Geschäftskredit",
-  "Immobilienfinanzierung",
-  "Autokredit",
-  "Unternehmensfinanzierung",
-  "Umschuldung",
-  "Kurzfristige Finanzierung",
+  "Préstamo personal",
+  "Préstamo profesional",
+  "Financiación hipotecaria",
+  "Préstamo para coche",
+  "Financiación empresarial",
+  "Reunificación de deudas",
+  "Financiación a corto plazo",
 ];
 
 export const DUREES = Array.from({ length: 20 }, (_, index) => (index + 1) * 12);
 
-export const LOGEMENTS = ["Zur Miete", "Wohneigentum", "Bei anderen untergebracht"];
+export const LOGEMENTS = ["De alquiler", "En propiedad", "En casa de terceros"];
 
 export const SITUATIONS_PRO = [
-  "Angestellt in der Privatwirtschaft",
-  "Beschäftigt im öffentlichen Dienst",
-  "Selbstständig oder freiberuflich tätig",
-  "Unternehmerisch tätig",
-  "Im Ruhestand",
+  "Empleado del sector privado",
+  "Empleado público",
+  "Autónomo o profesional liberal",
+  "Empresario",
+  "Jubilado",
 ];
 
 export const SITUATIONS_FAMILIALES = [
-  "Ledig",
-  "Verheiratet",
-  "Geschieden",
-  "Getrennt lebend",
-  "Verwitwet",
+  "Soltero/a",
+  "Casado/a",
+  "Divorciado/a",
+  "Separado/a",
+  "Viudo/a",
 ];
 
-export const CIVILITES = ["Frau", "Herr", "Andere"];
+export const CIVILITES = ["Sra.", "Sr.", "Otro"];
 
 const LEGACY_APPLICATION_LABELS = new Map<string, string>([
+  ["Deutschland", "Alemania"],
+  ["Griechenland", "Grecia"],
+  ["Privatkredit", TYPES_PRET[0]],
+  ["Geschäftskredit", TYPES_PRET[1]],
+  ["Immobilienfinanzierung", TYPES_PRET[2]],
+  ["Autokredit", TYPES_PRET[3]],
+  ["Unternehmensfinanzierung", TYPES_PRET[4]],
+  ["Umschuldung", TYPES_PRET[5]],
+  ["Kurzfristige Finanzierung", TYPES_PRET[6]],
+  ["Zur Miete", LOGEMENTS[0]],
+  ["Wohneigentum", LOGEMENTS[1]],
+  ["Bei anderen untergebracht", LOGEMENTS[2]],
+  ["Angestellt in der Privatwirtschaft", SITUATIONS_PRO[0]],
+  ["Beschäftigt im öffentlichen Dienst", SITUATIONS_PRO[1]],
+  ["Selbstständig oder freiberuflich tätig", SITUATIONS_PRO[2]],
+  ["Unternehmerisch tätig", SITUATIONS_PRO[3]],
+  ["Im Ruhestand", SITUATIONS_PRO[4]],
+  ["Ledig", SITUATIONS_FAMILIALES[0]],
+  ["Verheiratet", SITUATIONS_FAMILIALES[1]],
+  ["Geschieden", SITUATIONS_FAMILIALES[2]],
+  ["Getrennt lebend", SITUATIONS_FAMILIALES[3]],
+  ["Verwitwet", SITUATIONS_FAMILIALES[4]],
+  ["Frau", CIVILITES[0]],
+  ["Herr", CIVILITES[1]],
+  ["Andere", CIVILITES[2]],
   ["Prêt personnel", TYPES_PRET[0]],
   ["Prêt professionnel", TYPES_PRET[1]],
   ["Prêt immobilier", TYPES_PRET[2]],
@@ -98,7 +123,7 @@ const LEGACY_APPLICATION_LABELS = new Map<string, string>([
   ["Madame", CIVILITES[0]],
   ["Monsieur", CIVILITES[1]],
   ["Autre", CIVILITES[2]],
-  ["Grèce", "Griechenland"],
+  ["Grèce", "Grecia"],
 ]);
 
 export function formatApplicationLabel(value: string) {
@@ -111,11 +136,11 @@ export const STATUTS: Record<
   DemandeStatut,
   { label: string; className: string }
 > = {
-  nouvelle: { label: "Neu", className: "bg-amber-soft text-ink" },
-  en_cours: { label: "In Bearbeitung", className: "bg-ivory text-crimson-deep" },
-  acceptee: { label: "Angenommen", className: "bg-crimson text-ivory" },
-  refusee: { label: "Abgelehnt", className: "bg-red-100 text-red-800" },
-  archivee: { label: "Archiviert", className: "bg-line/60 text-ink/60" },
+  nouvelle: { label: "Nueva", className: "bg-amber-soft text-ink" },
+  en_cours: { label: "En estudio", className: "bg-ivory text-crimson-deep" },
+  acceptee: { label: "Aprobada", className: "bg-crimson text-ivory" },
+  refusee: { label: "Rechazada", className: "bg-red-100 text-red-800" },
+  archivee: { label: "Archivada", className: "bg-line/60 text-ink/60" },
 };
 
 /* ---------- Contenu éditorial ---------- */
@@ -123,130 +148,130 @@ export const STATUTS: Record<
 export const SOLUTIONS = [
   {
     slug: "pret-personnel",
-    titre: "Privatkredit",
+    titre: "Préstamo personal",
     resume:
-      "Frei verfügbares Budget für Ihr Vorhaben, etwa ein Auto, eine Renovierung, ein Studium oder eine Familienfeier.",
+      "Utiliza el dinero para comprar un coche, reformar tu casa, estudiar o celebrar un evento familiar.",
     montant: "1 000 € – 75 000 €",
-    duree: "12 bis 84 Monate",
+    duree: "12 a 84 meses",
     points: [
-      "Kein Verwendungsnachweis erforderlich",
-      "Feste Monatsrate vor Vertragsabschluss bekannt",
-      "Vorläufige Rückmeldung am selben Tag",
+      "Sin necesidad de justificar el destino del dinero",
+      "Conoce la cuota fija antes de firmar",
+      "Primera respuesta en el día",
     ],
   },
   {
     slug: "pret-professionnel",
-    titre: "Geschäftskredit",
+    titre: "Préstamo profesional",
     resume:
-      "Finanzieren Sie Warenbestände, Ausrüstung oder laufende Betriebsausgaben und schonen Sie Ihre Liquidität.",
+      "Financia existencias, equipos o gastos operativos sin comprometer la liquidez de tu negocio.",
     montant: "5 000 € – 500 000 €",
-    duree: "12 bis 96 Monate",
+    duree: "12 a 96 meses",
     points: [
-      "Prüfung anhand Ihres tatsächlichen Umsatzes",
-      "Tilgungsaufschub von drei Monaten möglich",
-      "Feste Ansprechperson bis zur Auszahlung",
+      "Evaluación según tu facturación real",
+      "Posibilidad de tres meses de carencia de capital",
+      "Un mismo asesor hasta el desembolso",
     ],
   },
   {
     slug: "pret-immobilier",
-    titre: "Immobilienfinanzierung",
+    titre: "Financiación hipotecaria",
     resume:
-      "Ob Kauf, Neubau oder Modernisierung, wir verhandeln die Konditionen mit unseren Partnerbanken.",
+      "Negociamos con nuestros bancos colaboradores las condiciones para comprar, construir o reformar tu vivienda.",
     montant: "20 000 € – 150 000 000 €",
-    duree: "60 bis 240 Monate",
+    duree: "60 a 240 meses",
     points: [
-      "Vergleich mehrerer Bankangebote",
-      "Begleitung bis zum Notartermin",
-      "Gesonderte Verhandlung der Kreditversicherung",
+      "Comparación de varias ofertas bancarias",
+      "Acompañamiento hasta la firma ante notario",
+      "Negociación independiente del seguro del préstamo",
     ],
   },
 ];
 
 export const ETAPES = [
   {
-    titre: "Monatsrate berechnen",
+    titre: "Calcula tu cuota",
     texte:
-      "Wählen Sie Betrag und Laufzeit. Ihre geschätzte Monatsrate erscheint sofort und unverbindlich.",
+      "Elige el importe y el plazo para ver al instante tu cuota mensual estimada, sin compromiso.",
   },
   {
-    titre: "Antrag einreichen",
+    titre: "Envía tu solicitud",
     texte:
-      "Das Online-Formular lässt sich in weniger als fünf Minuten ausfüllen.",
+      "Completa el formulario en línea en menos de cinco minutos.",
   },
   {
-    titre: "Prüfung des Antrags",
+    titre: "Estudiamos tu solicitud",
     texte:
-      "Wir prüfen Ihre Angaben und holen Angebote unserer Finanzierungspartner ein.",
+      "Revisamos tus datos y solicitamos ofertas a nuestras entidades colaboradoras.",
   },
   {
-    titre: "Auszahlung erhalten",
+    titre: "Recibe el dinero",
     texte:
-      "Nach der elektronischen Unterschrift wird die Überweisung innerhalb von 72 Arbeitsstunden veranlasst.",
+      "Tras la firma electrónica, se ordena la transferencia en un plazo de 72 horas laborables.",
   },
 ];
 
 export const TEMOIGNAGES = [
   {
     nom: "Bolormaa B.",
-    role: "Händlerin, Ulaanbaatar",
+    role: "Comerciante, Ulán Bator",
     texte:
-      "Ich habe meinen Antrag am Dienstagabend gestellt und am nächsten Morgen eine Antwort bekommen. Mein Berater hat mir jede Zeile des Vertrags erklärt.",
+      "Envié la solicitud el martes por la noche y recibí una respuesta a la mañana siguiente. Mi asesor me explicó el contrato línea por línea.",
   },
   {
     nom: "Temüülen G.",
-    role: "Tischler, Erdenet",
+    role: "Carpintero, Erdenet",
     texte:
-      "Ich brauchte vor der Hauptsaison eine Maschine. Durch den dreimonatigen Tilgungsaufschub konnte ich mit der Produktion beginnen, bevor die erste Rate fällig wurde.",
+      "Necesitaba una máquina antes de la temporada alta. Los tres meses de carencia me permitieron empezar a producir antes del primer pago.",
   },
   {
     nom: "Sarangerel D.",
-    role: "Selbstständige Krankenpflegerin, Darkhan",
+    role: "Enfermera autónoma, Darkhan",
     texte:
-      "Ich konnte drei Angebote samt Gesamtkosten direkt vergleichen und in Ruhe entscheiden.",
+      "Pude comparar tres ofertas con sus costes totales y decidir con calma.",
   },
   {
     nom: "Bat-Erdene N.",
-    role: "Geschäftsführer eines mittelständischen Unternehmens, Ulaanbaatar",
+    role: "Director de una mediana empresa, Ulán Bator",
     texte:
-      "Ich wusste bei jedem Schritt, wie weit mein Antrag war. Bei früheren Anträgen war das anders.",
+      "En cada paso sabía en qué punto estaba mi solicitud. Con otras solicitudes no había sido así.",
   },
   {
     nom: "Enkhjin T.",
-    role: "Lehrerin, Kharkhorin",
+    role: "Profesora, Kharkhorin",
     texte:
-      "Ich brauchte nur meinen Ausweis und einen Kontoauszug. Die angekündigte Monatsrate entspricht genau dem Betrag, den ich bezahle.",
+      "Solo necesité mi documento de identidad y un extracto bancario. La cuota es exactamente la que me indicaron.",
   },
 ];
 
 export const FAQ = [
   {
-    question: "Was macht FinanzDirekt?",
+    question: "¿Qué hace IberCapital?",
     reponse:
-      "FinanzDirekt vermittelt Finanzierungen. Wir bereiten Ihren Kreditantrag vor und leiten ihn an unsere Partnerinstitute weiter, die Ihnen auf Grundlage Ihrer Angaben ein Angebot machen können.",
+      "IberCapital actúa como intermediario financiero. Preparamos tu solicitud y la enviamos a entidades colaboradoras que pueden hacerte una oferta en función de tus datos.",
   },
   {
-    question: "Wie viel kann ich leihen?",
+    question: "¿Cuánto puedo pedir?",
     reponse:
-      "Je nach Vorhaben und Rückzahlungsfähigkeit sind Beträge von 1.000 € bis 150.000.000 € möglich. Falls der gewünschte Betrag nicht finanzierbar ist, prüfen wir eine Alternative.",
+      "Según tu proyecto y tu capacidad de pago, puedes solicitar entre 1.000 € y 150.000.000 €. Si el importe solicitado no es viable, estudiaremos una alternativa.",
   },
   {
-    question: "Wie wird die Vermittlung vergütet?",
+    question: "¿Cuánto cuesta la intermediación?",
     reponse:
-      "Der Kreditrechner ist kostenlos. Angaben zu etwaigen Bearbeitungsgebühren finden Sie im Antragsformular.",
+      "El simulador es gratuito. En el formulario encontrarás información sobre los posibles gastos de gestión.",
   },
   {
-    question: "Welche Voraussetzungen gelten für einen Antrag?",
+    question: "¿Qué requisitos debo cumplir?",
     reponse:
-      "Sie müssen volljährig sein, ein regelmäßiges Einkommen nachweisen und über ein Konto auf Ihren Namen sowie eine gültige E-Mail-Adresse und Telefonnummer verfügen.",
+      "Debes ser mayor de edad, acreditar ingresos regulares y disponer de una cuenta a tu nombre, un correo electrónico válido y un número de teléfono.",
   },
   {
-    question: "Kann ich alles online erledigen?",
+    question: "¿Puedo hacerlo todo en línea?",
     reponse:
-      "Ja. Sie können den Antrag stellen, Nachweise einreichen und den Vertrag online unterschreiben. Vor der Unterschrift bieten wir ein telefonisches Gespräch an.",
+      "Sí. Puedes enviar la solicitud, aportar documentos y firmar el contrato en línea. Antes de firmar te ofrecemos una consulta telefónica.",
   },
   {
-    question: "Welche Unterlagen benötige ich?",
+    question: "¿Qué documentos necesito?",
     reponse:
-      "Sie benötigen einen gültigen Ausweis, Einkommensnachweise der letzten drei Monate und einen Kontoauszug. Für Immobilien- oder Geschäftskredite können weitere Unterlagen erforderlich sein.",
+      "Necesitas un documento de identidad vigente, justificantes de ingresos de los últimos tres meses y un extracto bancario. Para préstamos hipotecarios o profesionales pueden solicitarse otros documentos.",
   },
 ];

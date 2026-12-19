@@ -21,7 +21,7 @@ export async function POST(request: NextRequest) {
     body = await request.json();
   } catch {
     return NextResponse.json(
-      { error: "Die Anfrage konnte nicht gelesen werden." },
+      { error: "No se ha podido leer la petición." },
       { status: 400 }
     );
   }
@@ -33,19 +33,19 @@ export async function POST(request: NextRequest) {
 
   if (!nom || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return NextResponse.json(
-      { error: "Name und gültige E-Mail-Adresse sind erforderlich." },
+      { error: "Introduce un nombre y un correo electrónico válido." },
       { status: 400 }
     );
   }
   if (!telephone) {
     return NextResponse.json(
-      { error: "Eine Telefonnummer ist erforderlich." },
+      { error: "El número de teléfono es obligatorio." },
       { status: 400 }
     );
   }
   if (!montant) {
     return NextResponse.json(
-      { error: "Geben Sie einen Betrag größer als null ein." },
+      { error: "Introduce un importe superior a cero." },
       { status: 400 }
     );
   }
@@ -74,11 +74,11 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({ id: demande.id }, { status: 201 });
   } catch (error) {
-    console.error("Antrag konnte nicht gespeichert werden:", error);
+    console.error("Error al guardar la solicitud:", error);
     return NextResponse.json(
       {
         error:
-          "Der Antrag kann derzeit nicht gespeichert werden. Versuchen Sie es in Kürze erneut.",
+          "No se puede guardar la solicitud en este momento. Inténtalo de nuevo más tarde.",
       },
       { status: 500 }
     );
@@ -89,7 +89,7 @@ export async function POST(request: NextRequest) {
 export async function GET() {
   const token = cookies().get(SESSION_COOKIE)?.value;
   if (!(await verifySessionToken(token))) {
-    return NextResponse.json({ error: "Zugriff verweigert." }, { status: 401 });
+    return NextResponse.json({ error: "Acceso denegado." }, { status: 401 });
   }
   return NextResponse.json({ demandes: await listDemandes() });
 }

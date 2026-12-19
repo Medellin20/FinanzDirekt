@@ -9,10 +9,10 @@ export default async function AdminContactPage() {
   return (
     <>
       <div className="mb-8">
-        <p className="eyebrow">Einstellungen</p>
-        <h1 className="mt-2 text-[30px] font-bold">Kontaktdaten der Website</h1>
+        <p className="eyebrow">Configuración</p>
+        <h1 className="mt-2 text-[30px] font-bold">Datos de contacto del sitio</h1>
         <p className="mt-2 max-w-[56ch] text-[15px] text-ink/60">
-          Hier können Sie Telefonnummer, E-Mail-Adresse, Anschrift und die Einstellungen des Kreditrechners ändern.
+          Actualiza el teléfono, el correo electrónico, la dirección y la configuración del simulador.
         </p>
       </div>
       <FormulaireParametres initiales={settings} />

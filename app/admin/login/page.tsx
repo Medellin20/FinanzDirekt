@@ -18,7 +18,7 @@ function FormulaireConnexion() {
 
   async function connexion() {
     if (!password) {
-      setErreur("Geben Sie das Passwort ein.");
+      setErreur("Introduce la contraseña.");
       return;
     }
     setEnvoi(true);
@@ -30,11 +30,11 @@ function FormulaireConnexion() {
         body: JSON.stringify({ password }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Anmeldung fehlgeschlagen.");
+      if (!res.ok) throw new Error(data.error || "No se ha podido iniciar sesión.");
       router.push(suite);
       router.refresh();
     } catch (e) {
-      setErreur(e instanceof Error ? e.message : "Anmeldung fehlgeschlagen.");
+      setErreur(e instanceof Error ? e.message : "No se ha podido iniciar sesión.");
       setEnvoi(false);
     }
   }
@@ -49,14 +49,14 @@ function FormulaireConnexion() {
       <span className="grid h-12 w-12 place-items-center rounded-2xl bg-ivory text-crimson">
         <Lock size={20} />
       </span>
-      <h1 className="mt-6 text-[24px] font-bold hyphens-auto [overflow-wrap:anywhere] sm:text-[26px]">Verwaltungsbereich</h1>
+      <h1 className="mt-6 text-[24px] font-bold hyphens-auto [overflow-wrap:anywhere] sm:text-[26px]">Panel de administración</h1>
       <p className="mt-2 text-[14.5px] leading-relaxed text-ink/60">
-        Hier verwalten Sie eingegangene Anträge und die Kontaktdaten der Website.
+        Gestiona las solicitudes recibidas y los datos de contacto del sitio.
       </p>
 
       <div className="mt-7">
         <label className="field-label" htmlFor="password">
-          Passwort
+          Contraseña
         </label>
         <input
           id="password"
@@ -86,7 +86,7 @@ function FormulaireConnexion() {
         disabled={envoi}
         className="btn-primary mt-6 w-full"
       >
-        {envoi ? "Anmeldung läuft …" : "Anmelden"}
+        {envoi ? "Iniciando sesión…" : "Iniciar sesión"}
         {!envoi && <ArrowRight size={16} />}
       </button>
 
@@ -95,7 +95,7 @@ function FormulaireConnexion() {
         className="mt-6 flex items-center justify-center gap-2 text-[13.5px] text-ink/50 transition-colors hover:text-crimson"
       >
         <ArrowLeft size={14} />
-        Zur Website
+        Volver al sitio
       </Link>
     </motion.div>
   );

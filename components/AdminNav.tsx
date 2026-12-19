@@ -5,9 +5,9 @@ import { usePathname, useRouter } from "next/navigation";
 import { ExternalLink, Inbox, LogOut, Settings2, Landmark } from "lucide-react";
 
 const LIENS = [
-  { href: "/admin", label: "Anträge", Icon: Inbox },
-  { href: "/admin/contact", label: "Kontaktdaten", Icon: Settings2 },
-  { href: "/admin/paiement", label: "Zahlung", Icon: Landmark },
+  { href: "/admin", label: "Solicitudes", Icon: Inbox },
+  { href: "/admin/contact", label: "Datos de contacto", Icon: Settings2 },
+  { href: "/admin/paiement", label: "Pago", Icon: Landmark },
 ];
 
 export default function AdminNav({ societe }: { societe: string }) {
@@ -32,12 +32,12 @@ export default function AdminNav({ societe }: { societe: string }) {
               aria-hidden
               className="grid h-8 w-8 place-items-center rounded-[9px] bg-crimson font-display text-[15px] font-bold text-ivory"
             >
-              F
+              I
             </span>
             <span className="font-display text-[16px] font-bold">
               {societe}
               <span className="ml-2 rounded-pill bg-amber-soft px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-ink/70">
-                Verwaltung
+                Administración
               </span>
             </span>
           </span>
@@ -69,7 +69,7 @@ export default function AdminNav({ societe }: { societe: string }) {
             target="_blank"
             className="flex items-center gap-2 rounded-pill px-3.5 py-2 text-[13.5px] font-medium text-ink/60 transition-colors hover:text-crimson"
           >
-            Zur Website
+            Volver al sitio
             <ExternalLink size={14} />
           </Link>
           <button
@@ -78,7 +78,7 @@ export default function AdminNav({ societe }: { societe: string }) {
             className="flex items-center gap-2 rounded-pill border border-line px-3.5 py-2 text-[13.5px] font-medium text-ink/70 transition-colors hover:border-red-300 hover:text-red-700"
           >
             <LogOut size={14} />
-            Abmelden
+            Cerrar sesión
           </button>
         </div>
       </div>

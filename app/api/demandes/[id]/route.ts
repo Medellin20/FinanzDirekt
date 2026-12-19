@@ -23,7 +23,7 @@ export async function PATCH(
   { params }: { params: { id: string } }
 ) {
   if (!(await estAdmin())) {
-    return NextResponse.json({ error: "Zugriff verweigert." }, { status: 401 });
+    return NextResponse.json({ error: "Acceso denegado." }, { status: 401 });
   }
 
   const body = await request.json().catch(() => ({}));
@@ -31,7 +31,7 @@ export async function PATCH(
 
   if (body.statut) {
     if (!STATUTS_VALIDES.includes(body.statut)) {
-      return NextResponse.json({ error: "Unbekannter Status." }, { status: 400 });
+      return NextResponse.json({ error: "Estado desconocido." }, { status: 400 });
     }
     patch.statut = body.statut;
   }
@@ -41,7 +41,7 @@ export async function PATCH(
 
   const demande = await updateDemande(params.id, patch);
   if (!demande) {
-    return NextResponse.json({ error: "Antrag nicht gefunden." }, { status: 404 });
+    return NextResponse.json({ error: "Solicitud no encontrada." }, { status: 404 });
   }
   return NextResponse.json({ demande });
 }
@@ -51,18 +51,18 @@ export async function DELETE(
   { params }: { params: { id: string } }
 ) {
   if (!(await estAdmin())) {
-    return NextResponse.json({ error: "Zugriff verweigert." }, { status: 401 });
+    return NextResponse.json({ error: "Acceso denegado." }, { status: 401 });
   }
   try {
     const ok = await deleteDemande(params.id);
     if (!ok) {
-      return NextResponse.json({ error: "Antrag nicht gefunden." }, { status: 404 });
+      return NextResponse.json({ error: "Solicitud no encontrada." }, { status: 404 });
     }
     return NextResponse.json({ ok: true });
   } catch (error) {
-    console.error("Antrag konnte nicht gelöscht werden:", error);
+    console.error("Error al eliminar la solicitud:", error);
     return NextResponse.json(
-      { error: "Das Löschen ist fehlgeschlagen. Der Antrag ist weiterhin gespeichert." },
+      { error: "No se ha podido eliminar la solicitud. Sigue guardada." },
       { status: 500 }
     );
   }

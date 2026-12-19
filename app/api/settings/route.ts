@@ -38,7 +38,7 @@ export async function GET() {
     return NextResponse.json({ settings: await getSettings() });
   } catch {
     return NextResponse.json(
-      { error: "Die Einstellungen sind vorübergehend nicht verfügbar. Prüfen Sie die Verbindung zum Datenspeicher." },
+      { error: "La configuración no está disponible temporalmente. Comprueba la conexión con el almacenamiento." },
       { status: 503 }
     );
   }
@@ -47,12 +47,12 @@ export async function GET() {
 export async function PUT(request: NextRequest) {
   const token = cookies().get(SESSION_COOKIE)?.value;
   if (!(await verifySessionToken(token))) {
-    return NextResponse.json({ error: "Zugriff verweigert." }, { status: 401 });
+    return NextResponse.json({ error: "Acceso denegado." }, { status: 401 });
   }
 
   const body = await request.json().catch(() => null);
   if (!body || typeof body !== "object" || Array.isArray(body)) {
-    return NextResponse.json({ error: "Die übermittelten Daten sind ungültig." }, { status: 400 });
+    return NextResponse.json({ error: "Los datos enviados no son válidos." }, { status: 400 });
   }
   const patch: Record<string, unknown> = {};
 
@@ -66,7 +66,7 @@ export async function PUT(request: NextRequest) {
       if (new URL(patch.paymentLink).protocol !== "https:") throw new Error();
     } catch {
       return NextResponse.json(
-        { error: "Der Zahlungslink muss eine gültige HTTPS-Adresse sein." },
+        { error: "El enlace de pago debe ser una dirección HTTPS válida." },
         { status: 400 }
       );
     }
@@ -84,9 +84,9 @@ export async function PUT(request: NextRequest) {
     revalidatePath("/", "layout");
     return NextResponse.json({ settings });
   } catch {
-    console.error("Die Einstellungen konnten nicht gespeichert werden.");
+    console.error("No se ha podido guardar la configuración.");
     return NextResponse.json(
-      { error: "Die Änderungen konnten nicht gespeichert werden. Prüfen Sie die Speicherkonfiguration Ihres Hostings und versuchen Sie es erneut." },
+      { error: "No se han podido guardar los cambios. Comprueba la configuración del almacenamiento del servidor e inténtalo de nuevo." },
       { status: 500 }
     );
   }

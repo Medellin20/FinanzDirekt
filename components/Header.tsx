@@ -7,10 +7,10 @@ import { Menu, X, Phone } from "lucide-react";
 import type { Settings } from "@/lib/types";
 
 const NAV = [
-  { href: "/solutions/pret-personnel", label: "Privatkredit" },
-  { href: "/solutions/pret-professionnel", label: "Geschäftskredit" },
-  { href: "/solutions/pret-immobilier", label: "Immobilienfinanzierung" },
-  { href: "/contact", label: "Kontakt" },
+  { href: "/solutions/pret-personnel", label: "Préstamo personal" },
+  { href: "/solutions/pret-professionnel", label: "Préstamo profesional" },
+  { href: "/solutions/pret-immobilier", label: "Financiación hipotecaria" },
+  { href: "/contact", label: "Contacto" },
 ];
 
 export default function Header({ settings }: { settings: Settings }) {
@@ -49,7 +49,7 @@ export default function Header({ settings }: { settings: Settings }) {
             aria-hidden
             className="grid h-9 w-9 place-items-center rounded-lg border-b-2 border-amber bg-crimson-deep font-display text-[17px] font-bold text-ivory"
           >
-            F
+            I
           </span>
           <span className="font-display text-[19px] font-bold tracking-tight">
             {settings.societe}
@@ -80,14 +80,14 @@ export default function Header({ settings }: { settings: Settings }) {
             </a>
           )}
           <Link href="/demande" className="btn-primary">
-            Kreditantrag stellen
+            Solicitar un préstamo
           </Link>
         </div>
 
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          aria-label={open ? "Menü schließen" : "Menü öffnen"}
+          aria-label={open ? "Cerrar menú" : "Abrir menú"}
           aria-expanded={open}
           className="grid h-10 w-10 place-items-center rounded-xl border border-line bg-white xl:hidden"
         >
@@ -130,7 +130,7 @@ export default function Header({ settings }: { settings: Settings }) {
                 onClick={() => setOpen(false)}
                 className="btn-primary mt-2 w-full"
               >
-                Kreditantrag stellen
+                Solicitar un préstamo
               </Link>
             </div>
           </motion.div>

@@ -40,37 +40,36 @@ export function Hero({ settings }: { settings: Settings }) {
   return (
     <section className="hero-surface relative overflow-hidden">
       <div aria-hidden className="hero-light pointer-events-none absolute inset-0" />
-      <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 hidden w-1/3 border-l border-amber/15 bg-crimson/10 lg:block" />
       <div className="container-page relative grid gap-10 py-12 sm:py-16 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-16 lg:py-20">
         <motion.div variants={container} initial={reduce ? false : "hidden"} animate="show">
           <motion.p
             variants={item}
             className="inline-flex items-center gap-2 border-l-2 border-amber pl-3 font-mono text-[11.5px] font-semibold uppercase tracking-[0.14em] text-amber"
           >
-            Vorläufige Rückmeldung am selben Tag
+            Primera respuesta en el día
           </motion.p>
 
           <motion.h1
             variants={item}
-            className="editorial-heading mt-5 max-w-[13ch] text-[clamp(2.75rem,7vw,5.5rem)] font-normal leading-[0.98] text-ivory"
+            className="editorial-heading mt-5 max-w-[18ch] break-words text-[clamp(2.2rem,5vw,4.5rem)] text-balance font-normal leading-[0.98] text-ivory"
           >
-            Finanzierung für Ihr Vorhaben.
+            {settings.baseline}
           </motion.h1>
 
           <motion.p
             variants={item}
             className="mt-7 max-w-[48ch] text-[16px] leading-relaxed text-ivory/80"
           >
-            {settings.societe} vergleicht die Angebote seiner Finanzierungspartner. Sie sehen Monatsrate, Gesamtkosten und Laufzeit bereits vor der Antragstellung.
+            {settings.societe} compara las ofertas de sus entidades colaboradoras. Antes de solicitar tu préstamo, conocerás la cuota mensual, el coste total y el plazo.
           </motion.p>
 
           <motion.div variants={item} className="mt-9 flex flex-wrap gap-3">
             <Link href="/demande" className="btn-accent">
-              Kreditantrag stellen
+              Solicitar un préstamo
               <ArrowRight size={17} />
             </Link>
             <Link href="#solutions" className="btn border border-ivory/35 text-ivory hover:border-amber hover:text-amber">
-              Finanzierungen ansehen
+              Ver opciones
             </Link>
           </motion.div>
 
@@ -79,9 +78,9 @@ export function Hero({ settings }: { settings: Settings }) {
             className="mt-9 grid max-w-lg grid-cols-3 gap-3 border-t border-ivory/20 pt-6 sm:gap-6"
           >
             {[
-              { k: "72 h", v: "bis zur Veranlassung der Auszahlung" },
-              { k: "3 Nachweise", v: "für die Antragstellung" },
-              { k: "Online", v: "Kreditantrag für Deutschland" },
+              { k: "72 h", v: "para ordenar la transferencia" },
+              { k: "3", v: "documentos para la solicitud" },
+              { k: "En línea", v: "Solicitud en España" },
             ].map((s) => (
               <div key={s.k}>
                 <dt className="font-display text-[clamp(0.95rem,3vw,1.35rem)] font-bold text-amber">
@@ -112,21 +111,21 @@ export function Hero({ settings }: { settings: Settings }) {
 const ATOUTS = [
   {
     Icon: Gauge,
-    titre: "Schnelle Rückmeldung",
+    titre: "Respuesta rápida",
     texte:
-      "Wir prüfen Ihren Antrag noch am selben Tag und informieren Sie über den Stand.",
+      "Revisamos tu solicitud el mismo día y te informamos de su estado.",
   },
   {
     Icon: ShieldCheck,
-    titre: "Individuelle Konditionen",
+    titre: "Condiciones a tu medida",
     texte:
-      "Wir holen Angebote unserer Partner ein, um einen zu Ihrem Vorhaben passenden Zinssatz zu finden.",
+      "Comparamos las ofertas de nuestros colaboradores para encontrar un tipo de interés adecuado para tu proyecto.",
   },
   {
     Icon: FileCheck2,
-    titre: "Übersichtliche Kosten",
+    titre: "Costes claros",
     texte:
-      "Sie sehen den festen Zinssatz, die feste Monatsrate und die Gesamtkosten. Nach Vertragsabschluss kommen keine weiteren Gebühren hinzu.",
+      "Conoce el tipo fijo, la cuota mensual fija y el coste total. Tras la firma no se añaden más comisiones.",
   },
 ];
 
@@ -134,9 +133,9 @@ export function Atouts() {
   return (
     <section className="container-page py-20 lg:py-24">
       <Reveal>
-        <p className="eyebrow">Ihre Vorteile</p>
+        <p className="eyebrow">Tus ventajas</p>
         <h2 className="mt-3 max-w-[18ch] text-[32px] font-bold leading-[1.1] sm:text-[40px]">
-          Kreditvermittlung mit transparenten Konditionen.
+          Intermediación de crédito con condiciones claras.
         </h2>
       </Reveal>
 
@@ -166,15 +165,15 @@ export function Etapes() {
     <section className="border-y border-line bg-white/85 py-20 backdrop-blur-[2px] lg:py-24">
       <div className="container-page grid gap-14 lg:grid-cols-[0.8fr_1.2fr]">
         <Reveal>
-          <p className="eyebrow">Ablauf</p>
+          <p className="eyebrow">Cómo funciona</p>
           <h2 className="mt-3 text-[32px] font-bold leading-[1.1] sm:text-[40px]">
-            In vier Schritten zur Finanzierung
+            Tu financiación en cuatro pasos
           </h2>
           <p className="mt-5 max-w-[40ch] text-[15.5px] leading-relaxed text-ink/65">
-            Sie sehen den aktuellen Stand im Antragsbereich und werden bei Änderungen per E-Mail informiert.
+            Consulta el estado de tu solicitud y recibe avisos por correo electrónico cuando haya cambios.
           </p>
           <Link href="/demande" className="btn-primary mt-8">
-            Jetzt starten
+            Empezar ahora
             <ArrowRight size={17} />
           </Link>
         </Reveal>
@@ -211,9 +210,9 @@ export function Solutions() {
   return (
     <section id="solutions" className="container-page scroll-mt-24 py-16 lg:py-20">
       <Reveal>
-        <p className="eyebrow">Unsere Finanzierungen</p>
+        <p className="eyebrow">Opciones de financiación</p>
         <h2 className="editorial-heading mt-3 max-w-[24ch] text-[38px] font-normal leading-[1.04] sm:text-[52px]">
-          Drei Kreditarten und eine Anlaufstelle.
+          Tres tipos de préstamo, un solo contacto.
         </h2>
       </Reveal>
 
@@ -253,9 +252,9 @@ export function Temoignages() {
     <section className="overflow-hidden border-y border-line bg-white/85 py-20 backdrop-blur-[2px] lg:py-24">
       <div className="container-page">
         <Reveal>
-          <p className="eyebrow">Erfahrungen mit der Antragstellung</p>
+          <p className="eyebrow">Experiencias con el proceso de solicitud</p>
           <h2 className="mt-3 text-[32px] font-bold leading-[1.1] sm:text-[40px]">
-            Stimmen unserer Kundinnen und Kunden
+            Opiniones de nuestros clientes
           </h2>
           <button
             type="button"
@@ -264,7 +263,7 @@ export function Temoignages() {
             className="btn-ghost mt-5 motion-reduce:hidden"
           >
             {paused ? <Play size={16} aria-hidden /> : <Pause size={16} aria-hidden />}
-            {paused ? "Weiterlaufen lassen" : "Bewegung anhalten"}
+            {paused ? "Reanudar" : "Pausar"}
           </button>
         </Reveal>
       </div>
@@ -273,7 +272,7 @@ export function Temoignages() {
         id="kundenstimmen"
         className="group relative mt-8 flex overflow-hidden motion-reduce:overflow-x-auto"
         role="region"
-        aria-label="Kundenstimmen"
+        aria-label="Opiniones de clientes"
       >
         <div
           className="flex shrink-0 animate-marquee gap-5 pr-5 group-hover:[animation-play-state:paused] motion-reduce:animate-none"
@@ -285,7 +284,7 @@ export function Temoignages() {
               aria-hidden={i >= TEMOIGNAGES.length || undefined}
               className={`flex w-[min(330px,85vw)] shrink-0 flex-col rounded-card border border-line bg-paper p-6 ${i >= TEMOIGNAGES.length ? "motion-reduce:hidden" : ""}`}
             >
-              <div className="flex gap-0.5 text-amber" aria-label="5 von 5">
+              <div className="flex gap-0.5 text-amber" aria-label="5 de 5">
                 {Array.from({ length: 5 }).map((_, s) => (
                   <Star key={s} size={14} fill="currentColor" strokeWidth={0} />
                 ))}
@@ -314,12 +313,12 @@ export function Faq() {
     <section className="container-page py-20 lg:py-24">
       <div className="grid gap-12 lg:grid-cols-[0.7fr_1.3fr]">
         <Reveal>
-          <p className="eyebrow">Häufig gestellte Fragen</p>
+          <p className="eyebrow">Preguntas frecuentes</p>
           <h2 className="mt-3 text-[32px] font-bold leading-[1.1] sm:text-[40px]">
-            Fragen zur Finanzierung
+            Dudas sobre financiación
           </h2>
           <p className="mt-5 max-w-[36ch] text-[15.5px] leading-relaxed text-ink/65">
-            Haben Sie weitere Fragen? Schreiben Sie uns. Wir antworten innerhalb von 24 Arbeitsstunden.
+            ¿Tienes más preguntas? Escríbenos y te responderemos en 24 horas laborables.
           </p>
         </Reveal>
 
@@ -389,21 +388,21 @@ export function BandeauCta() {
           <div className="grid-paper pointer-events-none absolute inset-0 opacity-[0.35]" />
           <div className="relative max-w-[54ch]">
             <h2 className="text-[30px] font-bold leading-[1.12] sm:text-[38px]">
-              Der Antrag dauert etwa fünf Minuten. Eine erste Rückmeldung erhalten Sie am selben Tag.
+              La solicitud tarda unos cinco minutos. Recibirás una primera respuesta el mismo día.
             </h2>
             <p className="mt-5 text-[15.5px] leading-relaxed text-ivory/75">
-              Sie können den Vorgang jederzeit abbrechen.
+              Puedes interrumpir el proceso en cualquier momento.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link href="/demande" className="btn-accent">
-                Kreditantrag stellen
+                Solicitar un préstamo
                 <ArrowRight size={17} />
               </Link>
               <Link
                 href="/contact"
                 className="btn border border-ivory/25 text-ivory transition-colors hover:border-ivory hover:bg-ivory/10"
               >
-                Beratung kontaktieren
+                Hablar con un asesor
               </Link>
             </div>
           </div>

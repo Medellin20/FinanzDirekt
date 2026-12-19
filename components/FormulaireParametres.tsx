@@ -34,12 +34,12 @@ export default function FormulaireParametres({
       const settings = await enregistrerParametres(form);
       setForm(settings);
       setEtat("ok");
-      setMessage("Kontaktdaten auf der Website aktualisiert.");
+      setMessage("Datos de contacto actualizados.");
       router.refresh();
     } catch (e) {
       setEtat("erreur");
       setMessage(
-        e instanceof Error ? e.message : "Speichern fehlgeschlagen."
+        e instanceof Error ? e.message : "No se han podido guardar los cambios."
       );
     } finally {
       setEnvoi(false);
@@ -50,23 +50,23 @@ export default function FormulaireParametres({
     <div className="grid gap-5 lg:grid-cols-[1.4fr_0.6fr] lg:items-start">
       <div className="space-y-5">
         <Section
-          titre="Auftritt"
-          description="Der Untertitel erscheint auf der öffentlichen Website."
+          titre="Presentación"
+          description="El eslogan aparece en la portada y en el pie de página."
         >
-          <div className="text-sm font-medium text-ink">FinanzDirekt</div>
-          <Champ label="Untertitel" value={form.baseline} onChange={set("baseline")} />
+          <div className="text-sm font-medium text-ink">{form.societe}</div>
+          <Champ label="Eslogan" value={form.baseline} onChange={set("baseline")} />
         </Section>
 
         <Section
-          titre="Kontaktdaten"
-          description="Diese Angaben erscheinen in der Kopf- und Fußzeile sowie auf der Kontaktseite."
+          titre="Datos de contacto"
+          description="Estos datos aparecen en la cabecera, el pie de página y la página de contacto."
         >
-          <Champ label="Telefon" value={form.telephone} onChange={set("telephone")} />
+          <Champ label="Teléfono" value={form.telephone} onChange={set("telephone")} />
           <Champ label="WhatsApp" value={form.whatsapp} onChange={set("whatsapp")} />
-          <Champ label="E-Mail" type="email" value={form.email} onChange={set("email")} />
-          <Champ label="Erreichbarkeit" value={form.horaires} onChange={set("horaires")} />
+          <Champ label="Correo electrónico" type="email" value={form.email} onChange={set("email")} />
+          <Champ label="Horario de atención" value={form.horaires} onChange={set("horaires")} />
           <Champ
-            label="Anschrift"
+            label="Dirección"
             value={form.adresse}
             onChange={set("adresse")}
             large
@@ -74,8 +74,8 @@ export default function FormulaireParametres({
         </Section>
 
         <Section
-          titre="Soziale Netzwerke"
-          description="Lassen Sie ein Feld leer, um das zugehörige Symbol auszublenden."
+          titre="Redes sociales"
+          description="Deja el campo vacío para ocultar el icono correspondiente."
         >
           <Champ label="Facebook" value={form.facebook} onChange={set("facebook")} placeholder="https://…" />
           <Champ label="LinkedIn" value={form.linkedin} onChange={set("linkedin")} placeholder="https://…" />
@@ -83,36 +83,36 @@ export default function FormulaireParametres({
         </Section>
 
         <Section
-          titre="Einstellungen des Kreditrechners"
-          description="Legen Sie die Wertebereiche und den Zinssatz für die Berechnung der geschätzten Monatsrate fest."
+          titre="Configuración del simulador"
+          description="Define los límites y el tipo de interés para calcular la cuota mensual estimada."
         >
           <Champ
-            label="Jahreszins (%)"
+            label="Tipo de interés anual (%)"
             type="number"
             step="0.1"
             value={String(form.tauxAnnuel)}
             onChange={set("tauxAnnuel")}
           />
           <Champ
-            label="Mindestbetrag"
+            label="Importe mínimo"
             type="number"
             value={String(form.montantMin)}
             onChange={set("montantMin")}
           />
           <Champ
-            label="Höchstbetrag"
+            label="Importe máximo"
             type="number"
             value={String(form.montantMax)}
             onChange={set("montantMax")}
           />
           <Champ
-            label="Mindestlaufzeit (Monate)"
+            label="Plazo mínimo (meses)"
             type="number"
             value={String(form.dureeMin)}
             onChange={set("dureeMin")}
           />
           <Champ
-            label="Höchstlaufzeit (Monate)"
+            label="Plazo máximo (meses)"
             type="number"
             value={String(form.dureeMax)}
             onChange={set("dureeMax")}
@@ -121,9 +121,9 @@ export default function FormulaireParametres({
       </div>
 
       <div className="card sticky top-24 p-6">
-        <h2 className="text-[16px] font-bold">Änderungen veröffentlichen</h2>
+        <h2 className="text-[16px] font-bold">Publicar cambios</h2>
         <p className="mt-2 text-[13.5px] leading-relaxed text-ink/60">
-          Die Änderungen gelten sofort auf allen öffentlichen Seiten.
+          Los cambios se aplican de inmediato en todas las páginas públicas.
         </p>
 
         <button
@@ -133,7 +133,7 @@ export default function FormulaireParametres({
           className="btn-primary mt-5 w-full"
         >
           <Save size={16} />
-          {envoi ? "Wird gespeichert …" : "Speichern"}
+          {envoi ? "Guardando…" : "Guardar"}
         </button>
 
         <AnimatePresence>
@@ -160,7 +160,7 @@ export default function FormulaireParametres({
         </AnimatePresence>
 
         <p className="mt-5 border-t border-line pt-4 font-mono text-[11.5px] text-ink/40">
-          Zuletzt geändert
+          Última modificación
           <br />
           {formatDate(form.updatedAt)}
         </p>

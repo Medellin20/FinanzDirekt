@@ -12,13 +12,13 @@ const config: Config = {
         ink: "#201C1A",
         crimson: {
           DEFAULT: "#A5222E",
-          deep: "#211D1E",
+          deep: "#510F1B",
           light: "#941F29",
         },
         ivory: "#FAF1E5",
         paper: "#F8F4ED",
         amber: {
-          DEFAULT: "#E8B34E",
+          DEFAULT: "#FFC343",
           soft: "#F6E6C7",
         },
         line: "#DED4C8",

@@ -20,7 +20,7 @@ export function generateMetadata({
   params: { slug: string };
 }): Metadata {
   const solution = SOLUTIONS.find((s) => s.slug === params.slug);
-  if (!solution) return { title: "Finanzierung nicht gefunden" };
+  if (!solution) return { title: "Financiación no encontrada" };
   return { title: solution.titre, description: solution.resume };
 }
 
@@ -43,7 +43,7 @@ export default async function SolutionPage({
 
         <section className="container-page relative grid gap-12 py-12 lg:grid-cols-[1.2fr_0.8fr] lg:py-16">
           <Reveal>
-            <p className="eyebrow">Finanzierung</p>
+            <p className="eyebrow">Financiación</p>
             <h1 className="mt-3 text-[clamp(1.9rem,6vw,3.125rem)] font-bold leading-[1.06] hyphens-auto [overflow-wrap:anywhere]">
               {solution.titre}
             </h1>
@@ -63,19 +63,19 @@ export default async function SolutionPage({
             </ul>
 
             <Link href="/demande" className="btn-primary mt-10">
-              Kreditantrag stellen
+              Solicitar un préstamo
               <ArrowRight size={17} />
             </Link>
           </Reveal>
 
           <Reveal delay={0.12}>
             <div className="card sticky top-24 p-7">
-              <p className="eyebrow">Konditionen zur Orientierung</p>
+              <p className="eyebrow">Condiciones orientativas</p>
               <dl className="mt-5 divide-y divide-line">
                 {[
-                  ["Jahreszins", `ab ${formatZins(settings.tauxAnnuel)}`],
-                  ["Vorläufige Rückmeldung", "am selben Tag"],
-                  ["Antragstellung", "online"],
+                  ["Tipo de interés anual", `desde ${formatZins(settings.tauxAnnuel)}`],
+                  ["Primera respuesta", "El mismo día"],
+                  ["Solicitud", "En línea"],
                 ].map(([k, v]) => (
                   <div key={k} className="flex justify-between gap-4 py-3.5">
                     <dt className="text-[14px] text-ink/55">{k}</dt>
@@ -86,7 +86,7 @@ export default async function SolutionPage({
                 ))}
               </dl>
               <p className="mt-5 text-[12px] leading-relaxed text-ink/45">
-                Die Angaben dienen der Orientierung. Das endgültige Angebot hängt von der Prüfung Ihres Antrags ab.
+                Estas condiciones son orientativas. La oferta final depende del análisis de tu solicitud.
               </p>
             </div>
           </Reveal>
@@ -96,7 +96,7 @@ export default async function SolutionPage({
           <div className="container-page">
             <Reveal>
               <h2 className="text-[28px] font-bold sm:text-[34px]">
-                So läuft die Antragstellung ab
+                Cómo solicitar financiación
               </h2>
             </Reveal>
             <ol className="mt-10 grid gap-5 md:grid-cols-4">
@@ -119,7 +119,7 @@ export default async function SolutionPage({
 
         <section className="container-page py-16">
           <Reveal>
-            <h2 className="text-[24px] font-bold">Weitere Finanzierungen</h2>
+            <h2 className="text-[24px] font-bold">Otras opciones de financiación</h2>
           </Reveal>
           <div className="mt-7 grid gap-5 md:grid-cols-2">
             {autres.map((s, i) => (
