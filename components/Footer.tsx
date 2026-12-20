@@ -1,3 +1,5 @@
+import BrandLogo from "@/components/BrandLogo";
+import { contactPhones } from "@/lib/contact";
 import Link from "next/link";
 import {
   Clock,
@@ -19,19 +21,11 @@ export default function Footer({ settings }: { settings: Settings }) {
   ].filter((r) => r.href);
 
   return (
-    <footer className="flag-edge mt-24 border-t-4 bg-crimson-deep text-ivory">
+    <footer className="brand-edge mt-24 border-t-4 bg-crimson-deep text-ivory">
       <div className="container-page grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1.2fr]">
         <div>
           <div className="flex items-center gap-2.5">
-            <span
-              aria-hidden
-              className="grid h-9 w-9 place-items-center rounded-[10px] bg-ivory font-display text-[17px] font-bold text-crimson-deep"
-            >
-              I
-            </span>
-            <span className="font-display text-[19px] font-bold">
-              {settings.societe}
-            </span>
+            <BrandLogo name={settings.societe} />
           </div>
           <p className="mt-4 max-w-sm text-[14.5px] leading-relaxed text-ivory/70">
             {settings.baseline}
@@ -82,17 +76,17 @@ export default function Footer({ settings }: { settings: Settings }) {
             Contacto
           </h3>
           <ul className="mt-5 space-y-4 text-[14.5px] text-ivory/75">
-            {settings.telephone && (
-              <li className="flex gap-3">
+            {contactPhones(settings.telephone).map((phone) => (
+              <li key={phone.href} className="flex gap-3">
                 <Phone size={16} className="mt-0.5 shrink-0 text-ivory/50" />
                 <a
-                  href={`tel:${settings.telephone.replace(/\s/g, "")}`}
+                  href={phone.href}
                   className="font-mono transition-colors hover:text-amber"
                 >
-                  {settings.telephone}
+                  {phone.value}
                 </a>
               </li>
-            )}
+            ))}
             {settings.email && (
               <li className="flex gap-3">
                 <Mail size={16} className="mt-0.5 shrink-0 text-ivory/50" />

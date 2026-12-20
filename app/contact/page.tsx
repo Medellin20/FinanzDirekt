@@ -1,3 +1,4 @@
+import { contactPhones } from "@/lib/contact";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowRight, Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
@@ -18,12 +19,12 @@ export default async function ContactPage() {
   const settings = await getPublicSettings();
 
   const canaux = [
-    {
+    ...contactPhones(settings.telephone).map(({ label, value, href }) => ({
       Icon: Phone,
-      label: "Teléfono",
-      valeur: settings.telephone,
-      href: `tel:${settings.telephone.replace(/\s/g, "")}`,
-    },
+      label,
+      valeur: value,
+      href,
+    })),
     {
       Icon: MessageCircle,
       label: "WhatsApp",
@@ -54,7 +55,7 @@ export default async function ContactPage() {
             </p>
           </Reveal>
 
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-[repeat(auto-fit,minmax(250px,1fr))]">
             {canaux.length === 0 && <p className="text-ink/70">Los datos de contacto no están disponibles en este momento.</p>}
             {canaux.map((c, i) => (
               <Reveal key={c.label} delay={i * 0.08}>

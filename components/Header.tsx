@@ -1,5 +1,7 @@
 "use client";
 
+import BrandLogo from "@/components/BrandLogo";
+import { contactPhones } from "@/lib/contact";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -33,35 +35,27 @@ export default function Header({ settings }: { settings: Settings }) {
 
   return (
     <header
-      className={`flag-edge sticky top-0 z-50 border-t-4 bg-paper/95 transition-shadow duration-300 ${
+      className={`brand-edge sticky top-0 z-50 border-t-4 bg-paper/95 transition-shadow duration-300 ${
         scrolled
           ? "shadow-soft backdrop-blur-md"
           : ""
       }`}
     >
-      <div className="container-page flex h-[72px] items-center justify-between gap-6">
+      <div className="container-page flex h-[72px] items-center justify-between gap-3">
         <Link
           href="/"
           className="flex items-center gap-2.5"
           onClick={() => setOpen(false)}
         >
-          <span
-            aria-hidden
-            className="grid h-9 w-9 place-items-center rounded-lg border-b-2 border-amber bg-crimson-deep font-display text-[17px] font-bold text-ivory"
-          >
-            I
-          </span>
-          <span className="font-display text-[19px] font-bold tracking-tight">
-            {settings.societe}
-          </span>
+          <BrandLogo name={settings.societe} />
         </Link>
 
-        <nav className="hidden items-center gap-5 xl:flex 2xl:gap-7">
+        <nav className="hidden items-center gap-3 xl:flex 2xl:gap-5">
           {NAV.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="group relative text-[14.5px] font-medium text-ink/75 transition-colors hover:text-crimson"
+              className="group relative text-[14px] font-medium text-ink/75 transition-colors hover:text-crimson"
             >
               {item.label}
               <span className="absolute -bottom-1 left-0 h-[2px] w-0 rounded-full bg-amber transition-all duration-300 group-hover:w-full" />
@@ -70,15 +64,17 @@ export default function Header({ settings }: { settings: Settings }) {
         </nav>
 
         <div className="hidden shrink-0 items-center gap-3 xl:flex">
-          {settings.telephone && (
-            <a
-              href={`tel:${settings.telephone.replace(/\s/g, "")}`}
-              className="flex shrink-0 items-center gap-2 whitespace-nowrap font-mono text-[13px] text-ink/70 transition-colors hover:text-crimson"
-            >
-              <Phone size={14} />
-              {settings.telephone}
-            </a>
-          )}
+          <div className="grid gap-1">
+            {contactPhones(settings.telephone).map((phone) => (
+              <a key={phone.href}
+                href={phone.href}
+                className="flex shrink-0 items-center gap-2 whitespace-nowrap font-mono text-[13px] text-ink/70 transition-colors hover:text-crimson"
+              >
+                <Phone size={14} />
+                {phone.value}
+              </a>
+            ))}
+          </div>
           <Link href="/demande" className="btn-primary">
             Solicitar un préstamo
           </Link>
@@ -115,16 +111,16 @@ export default function Header({ settings }: { settings: Settings }) {
                   {item.label}
                 </Link>
               ))}
-              {settings.telephone && (
-                <a
-                  href={`tel:${settings.telephone.replace(/\s/g, "")}`}
+              {contactPhones(settings.telephone).map((phone) => (
+                <a key={phone.href}
+                  href={phone.href}
                   onClick={() => setOpen(false)}
                   className="flex items-center gap-2 whitespace-nowrap rounded-xl px-3 py-3 font-mono text-[14px] font-medium text-crimson"
                 >
                   <Phone size={16} />
-                  {settings.telephone}
+                  {phone.value}
                 </a>
-              )}
+              ))}
               <Link
                 href="/demande"
                 onClick={() => setOpen(false)}

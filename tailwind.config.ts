@@ -9,19 +9,19 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#201C1A",
+        ink: "#102B3C",
         crimson: {
-          DEFAULT: "#A5222E",
-          deep: "#510F1B",
-          light: "#941F29",
+          DEFAULT: "#006A70",
+          deep: "#062436",
+          light: "#005860",
         },
-        ivory: "#FAF1E5",
-        paper: "#F8F4ED",
+        ivory: "#F1FAFA",
+        paper: "#F5F9FB",
         amber: {
-          DEFAULT: "#FFC343",
-          soft: "#F6E6C7",
+          DEFAULT: "#58DFCD",
+          soft: "#D7F6F1",
         },
-        line: "#DED4C8",
+        line: "#D1E0E6",
       },
       fontFamily: {
         display: ["var(--font-open-sans)", "system-ui", "sans-serif"],
@@ -33,8 +33,8 @@ const config: Config = {
         pill: "999px",
       },
       boxShadow: {
-        soft: "0 1px 2px rgba(32,28,26,.04), 0 12px 32px -12px rgba(32,28,26,.14)",
-        lift: "0 2px 4px rgba(32,28,26,.05), 0 24px 48px -14px rgba(32,28,26,.25)",
+        soft: "0 1px 2px rgba(16,43,60,.04), 0 12px 32px -12px rgba(16,43,60,.14)",
+        lift: "0 2px 4px rgba(16,43,60,.05), 0 24px 48px -14px rgba(16,43,60,.25)",
       },
       keyframes: {
         marquee: {

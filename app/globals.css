@@ -41,7 +41,7 @@
 
   /* Focus visible cohérent sur tout le site */
   :focus-visible {
-    outline: 2px solid #a5222e;
+    outline: 2px solid theme('colors.crimson.DEFAULT');
     outline-offset: 3px;
     border-radius: 4px;
   }
@@ -58,8 +58,8 @@
     @apply mx-auto w-full max-w-[1180px] px-5 sm:px-8;
   }
 
-  .flag-edge {
-    border-image: linear-gradient(to right, #aa151b 25%, #ffbc00 25% 75%, #aa151b 75%) 1;
+  .brand-edge {
+    border-image: linear-gradient(to right, theme('colors.crimson.deep'), theme('colors.crimson.DEFAULT'), theme('colors.amber.DEFAULT')) 1;
   }
 
   .editorial-heading {
@@ -116,7 +116,7 @@
   }
 
   .grid-paper {
-    background-image: radial-gradient(ellipse at top right, rgb(255 188 0 / 18%), transparent 60%);
+    background-image: radial-gradient(ellipse at top right, rgb(88 223 205 / 18%), transparent 60%);
   }
 }
 
@@ -127,7 +127,7 @@ input[type="range"] {
   width: 100%;
   height: 6px;
   border-radius: 999px;
-  background: #ded4c8;
+  background: theme('colors.line');
   outline-offset: 6px;
 }
 
@@ -137,9 +137,9 @@ input[type="range"]::-webkit-slider-thumb {
   height: 26px;
   width: 26px;
   border-radius: 999px;
-  background: #a5222e;
+  background: theme('colors.crimson.DEFAULT');
   border: 4px solid #ffffff;
-  box-shadow: 0 4px 12px rgba(32, 28, 26, 0.25);
+  box-shadow: 0 4px 12px rgba(16, 43, 60, 0.25);
   cursor: pointer;
   transition: transform 0.15s ease;
 }
@@ -152,9 +152,9 @@ input[type="range"]::-moz-range-thumb {
   height: 22px;
   width: 22px;
   border-radius: 999px;
-  background: #a5222e;
+  background: theme('colors.crimson.DEFAULT');
   border: 4px solid #ffffff;
-  box-shadow: 0 4px 12px rgba(32, 28, 26, 0.25);
+  box-shadow: 0 4px 12px rgba(16, 43, 60, 0.25);
   cursor: pointer;
 }
 
@@ -175,12 +175,12 @@ input[type="range"]::-moz-range-thumb {
   }
 
   .hero-light {
-    background: radial-gradient(ellipse at 75% 50%, rgb(232 179 78 / 14%), transparent 60%);
+    background: radial-gradient(ellipse at 75% 50%, rgb(88 223 205 / 14%), transparent 60%);
     animation: hero-light 4.6s ease-in-out both;
   }
 
   .estimate-light {
-    background-image: linear-gradient(105deg, transparent 30%, rgb(232 179 78 / 10%), transparent 65%);
+    background-image: linear-gradient(105deg, transparent 30%, rgb(88 223 205 / 10%), transparent 65%);
     background-size: 240% 100%;
     background-repeat: no-repeat;
     animation: estimate-light 2.4s ease-out 500ms both;

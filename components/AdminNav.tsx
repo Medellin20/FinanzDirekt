@@ -1,5 +1,6 @@
 "use client";
 
+import BrandLogo from "@/components/BrandLogo";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { ExternalLink, Inbox, LogOut, Settings2, Landmark } from "lucide-react";
@@ -27,18 +28,10 @@ export default function AdminNav({ societe }: { societe: string }) {
     <header className="sticky top-0 z-40 border-b border-line bg-white/85 backdrop-blur-md">
       <div className="mx-auto flex w-full max-w-[1180px] flex-wrap items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
         <div className="flex w-full min-w-0 flex-wrap items-center gap-x-6 gap-y-2 lg:w-auto">
-          <span className="flex items-center gap-2.5">
-            <span
-              aria-hidden
-              className="grid h-8 w-8 place-items-center rounded-[9px] bg-crimson font-display text-[15px] font-bold text-ivory"
-            >
-              I
-            </span>
-            <span className="font-display text-[16px] font-bold">
-              {societe}
-              <span className="ml-2 rounded-pill bg-amber-soft px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-ink/70">
+          <span className="flex flex-wrap items-center gap-2.5">
+            <BrandLogo name={societe} />
+            <span className="ml-2 rounded-pill bg-amber-soft px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-ink/70">
                 Administración
-              </span>
             </span>
           </span>
 
