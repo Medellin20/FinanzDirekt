@@ -13,7 +13,18 @@
 
   body {
     @apply bg-paper text-ink font-sans antialiased;
-    background-image: url("/azulejo.svg"), linear-gradient(115deg, #fff9ec, #ffedcc);
+    --cards-photo: url("/ibercapital-tarjetas.png");
+    isolation: isolate;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--cards-photo) center / cover no-repeat;
+    opacity: 0.12;
   }
 
   ::selection {
@@ -58,16 +69,17 @@
 
   .hero-surface {
     background:
-      linear-gradient(100deg, #340914fa 4%, #580e1ee6 39%, #841b2580 78%, #600f1c36),
-      url("/cordoba.svg") center bottom / auto 100% repeat-x,
-      #811a28;
+      linear-gradient(95deg, #041b29f5, #062436cc 40%, #06243626 78%),
+      var(--cards-photo) center 55% / cover no-repeat,
+      #062436;
   }
 
   @media (max-width: 1023px) {
     .hero-surface {
-      background-size: cover, auto 740px, auto;
-      background-position: center, center top, center;
-      background-image: linear-gradient(#490818b8, #530e1ae8 650px), url("/cordoba.svg"), none;
+      background:
+        linear-gradient(180deg, #041b29bd, #062436ae 520px, #062436 760px),
+        var(--cards-photo) 62% top / auto 760px no-repeat,
+        #062436;
     }
   }
 
