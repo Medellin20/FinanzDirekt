@@ -1,4 +1,5 @@
 import { contactPhones } from "@/lib/contact";
+import PhoneNumber from "@/components/PhoneNumber";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowRight, Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
@@ -72,7 +73,7 @@ export default async function ContactPage() {
                     {c.label}
                   </p>
                   <p className="mt-2 min-w-0 text-[15px] font-semibold [overflow-wrap:anywhere] sm:text-[16px]">
-                    {c.valeur}
+                    {c.Icon === Phone ? <PhoneNumber value={c.valeur} /> : c.valeur}
                   </p>
                 </a>
               </Reveal>

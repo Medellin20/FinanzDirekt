@@ -1,5 +1,6 @@
 import BrandLogo from "@/components/BrandLogo";
 import { contactPhones } from "@/lib/contact";
+import PhoneNumber from "@/components/PhoneNumber";
 import Link from "next/link";
 import {
   Clock,
@@ -83,7 +84,7 @@ export default function Footer({ settings }: { settings: Settings }) {
                   href={phone.href}
                   className="font-mono transition-colors hover:text-amber"
                 >
-                  {phone.value}
+                  <PhoneNumber value={phone.value} />
                 </a>
               </li>
             ))}

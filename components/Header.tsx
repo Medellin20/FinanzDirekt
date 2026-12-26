@@ -2,6 +2,7 @@
 
 import BrandLogo from "@/components/BrandLogo";
 import { contactPhones } from "@/lib/contact";
+import PhoneNumber from "@/components/PhoneNumber";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -71,7 +72,7 @@ export default function Header({ settings }: { settings: Settings }) {
                 className="flex shrink-0 items-center gap-2 whitespace-nowrap font-mono text-[13px] text-ink/70 transition-colors hover:text-crimson"
               >
                 <Phone size={14} />
-                {phone.value}
+                <PhoneNumber value={phone.value} />
               </a>
             ))}
           </div>
@@ -118,7 +119,7 @@ export default function Header({ settings }: { settings: Settings }) {
                   className="flex items-center gap-2 whitespace-nowrap rounded-xl px-3 py-3 font-mono text-[14px] font-medium text-crimson"
                 >
                   <Phone size={16} />
-                  {phone.value}
+                  <PhoneNumber value={phone.value} />
                 </a>
               ))}
               <Link
