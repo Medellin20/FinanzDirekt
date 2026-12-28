@@ -56,7 +56,10 @@ IberCapital | Gestión de solicitudes`;
         body,
         signal: AbortSignal.timeout(3000),
       });
-      if (response.ok) return;
+      if (response.ok) {
+        const result = await response.json();
+        return typeof result?.id === "string" && result.id.length > 0;
+      }
       status = response.status;
     } catch {
       // Never log request headers, response bodies or applicant details.

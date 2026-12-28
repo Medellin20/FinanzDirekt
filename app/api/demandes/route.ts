@@ -74,14 +74,20 @@ export async function POST(request: NextRequest) {
       message: texte(body.message, 2000),
     }, submission && /^[a-zA-Z0-9_-]{16,128}$/.test(submission) ? submission : undefined);
 
+    const response = NextResponse.json({ id }, { status: 201 });
     if (created) {
       try {
-        await notifyLoan(created);
+        const accepted = await notifyLoan(created);
+        // Only a signed-in administrator can inspect provider acceptance.
+        const token = cookies().get(SESSION_COOKIE)?.value;
+        if (token && await verifySessionToken(token)) {
+          response.headers.set("X-Loan-Notification", accepted ? "accepted" : "unconfirmed");
+        }
       } catch {
         console.error("Resend: error al preparar el aviso", id);
       }
     }
-    return NextResponse.json({ id }, { status: 201 });
+    return response;
   } catch {
     console.error("Error al guardar la solicitud");
     return NextResponse.json(

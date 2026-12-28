@@ -62,10 +62,11 @@ test("Resend réutilise le même message et la même clé après erreur temporai
     setTimeout: fn => fn(),
     fetch: async (_, options) => {
       sent.push(options);
-      return sent.length === 1 ? { status: 429 } : { ok: true };
+      return sent.length === 1 ? { status: 429 } : { ok: true, json: async () => ({ id: "mock-email" }) };
     },
   });
-  await notifyLoan({ ...data, id: "DEM-TEST", createdAt: "2026-01-01T10:30:00Z" });
+  const accepted = await notifyLoan({ ...data, id: "DEM-TEST", createdAt: "2026-01-01T10:30:00Z" });
+  assert.equal(accepted, true);
   assert.equal(sent.length, 2);
   assert.equal(sent[0].body, sent[1].body);
   for (const call of sent) assert.equal(call.headers["Idempotency-Key"], "loan/DEM-TEST");
