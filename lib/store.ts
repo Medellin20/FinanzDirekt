@@ -35,12 +35,14 @@ function blobStore() {
   return getStore({ name: NETLIFY_STORE, consistency: "strong" });
 }
 
+const CONTACT_PHONE = "+34 663 62 53 54";
+
 export const DEFAULT_SETTINGS: Settings = {
   societe: "IberCapital",
   baseline: "Financiamos tus proyectos, impulsamos tu futuro.",
   email: "",
-  telephone: "+33773008596",
-  whatsapp: "",
+  telephone: CONTACT_PHONE,
+  whatsapp: CONTACT_PHONE,
   adresse: "España",
   horaires: "De lunes a viernes, de 8:00 a 18:00",
   facebook: "",
@@ -217,8 +219,8 @@ function normalizeSettings(stored: unknown): Settings {
   if (settings.adresse === "Deutschland" || settings.adresse === "District de Sükhbaatar, Oulan-Bator, Mongolie") settings.adresse = DEFAULT_SETTINGS.adresse;
   if (settings.horaires === "Montag bis Freitag, 8–18 Uhr" || settings.horaires === "Lundi au vendredi, 8h – 18h") settings.horaires = DEFAULT_SETTINGS.horaires;
   if (settings.email === "contact@finora.mn") settings.email = "";
-  if (!settings.telephone.trim() || settings.telephone === "+30 210 000 0000") settings.telephone = DEFAULT_SETTINGS.telephone;
-  if (settings.whatsapp === "+30 210 000 0000") settings.whatsapp = "";
+  settings.telephone = CONTACT_PHONE;
+  settings.whatsapp = CONTACT_PHONE;
   if (settings.facebook === "https://facebook.com/") settings.facebook = "";
   if (settings.linkedin === "https://linkedin.com/") settings.linkedin = "";
   settings.devise = "EUR";
@@ -262,6 +264,8 @@ export async function saveSettings(patch: Partial<Settings>): Promise<Settings> 
   const next: Settings = {
     ...current,
     ...patch,
+    telephone: CONTACT_PHONE,
+    whatsapp: CONTACT_PHONE,
     societe: DEFAULT_SETTINGS.societe,
     devise: "EUR",
     updatedAt: new Date().toISOString(),

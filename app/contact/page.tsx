@@ -1,4 +1,4 @@
-import { contactPhones } from "@/lib/contact";
+import { contactPhones, whatsappUrl } from "@/lib/contact";
 import PhoneNumber from "@/components/PhoneNumber";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -30,7 +30,7 @@ export default async function ContactPage() {
       Icon: MessageCircle,
       label: "WhatsApp",
       valeur: settings.whatsapp,
-      href: `https://wa.me/${settings.whatsapp.replace(/[^0-9]/g, "")}`,
+      href: whatsappUrl(settings.whatsapp),
     },
     {
       Icon: Mail,

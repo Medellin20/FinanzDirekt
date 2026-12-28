@@ -61,8 +61,7 @@ export default function FormulaireParametres({
           titre="Datos de contacto"
           description="Estos datos aparecen en la cabecera, el pie de página y la página de contacto."
         >
-          <Champ label="Teléfono" value={form.telephone} onChange={set("telephone")} />
-          <Champ label="WhatsApp" value={form.whatsapp} onChange={set("whatsapp")} />
+          <p className="text-sm text-ink">Teléfono y WhatsApp · {form.telephone}</p>
           <Champ label="Correo electrónico" type="email" value={form.email} onChange={set("email")} />
           <Champ label="Horario de atención" value={form.horaires} onChange={set("horaires")} />
           <Champ

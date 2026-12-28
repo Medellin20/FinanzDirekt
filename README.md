@@ -50,7 +50,7 @@ Si defines ambas variables de Supabase, la aplicación utilizará Supabase. Ejec
 
 El simulador transfiere el importe y el plazo al formulario. El panel permite actualizar el estado de cada solicitud y añadir notas internas.
 
-Los textos y formatos españoles están en `lib/content.ts`, las páginas y los componentes. La marca IberCapital es fija. Los datos personalizados del panel se muestran en el sitio. El teléfono predeterminado es +33773008596.
+Los textos y formatos españoles están en `lib/content.ts`, las páginas y los componentes. La marca IberCapital es fija. Los datos personalizados del panel se muestran en el sitio. El número fijo para llamadas y WhatsApp es +34 663 62 53 54.
 
 ## Pruebas
 

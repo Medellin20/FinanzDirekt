@@ -1,4 +1,5 @@
 "use client";
+import { whatsappUrl } from "@/lib/contact";
 
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
@@ -143,6 +144,7 @@ export default function FormulaireDemande({
         <p className="mx-auto mt-3 max-w-[46ch] text-[15px] leading-relaxed text-ink/65">
           Revisaremos tu solicitud y te llamaremos en un plazo de 24 horas laborables al número {form.telephone}. Conserva tu número de referencia.
         </p>
+        <PaymentContact number={settings.whatsapp} />
         <p className="mt-7 inline-block rounded-xl bg-paper px-5 py-3 font-mono text-[15px] font-semibold">
           {reference}
         </p>
@@ -301,7 +303,7 @@ export default function FormulaireDemande({
                     value={form.telephone}
                     onChange={(e) => set("telephone")(e.target.value)}
                     maxLength={40}
-                    placeholder="+34 612 345 678"
+                    placeholder="Tu número de teléfono"
                     className="field"
                     aria-describedby="telephone-aide"
                   />
@@ -364,6 +366,7 @@ export default function FormulaireDemande({
                     </div>
                   )}
                 </div>
+                <PaymentContact number={settings.whatsapp} />
                 <p className="text-[12px] leading-relaxed text-ink/55">
                   Antes de hacer una transferencia, verifica el destinatario y el importe con la entidad correspondiente. El envío del formulario no confirma la recepción del pago.
                 </p>
@@ -479,5 +482,16 @@ function Select({
         ))}
       </select>
     </div>
+  );
+}
+
+function PaymentContact({ number }: { number: string }) {
+  return (
+    <p className="mt-3 text-sm">
+      Si ya has pagado, envía la captura del comprobante de pago por WhatsApp al{" "}
+      <a href={whatsappUrl(number)} target="_blank" rel="noreferrer" className="whitespace-nowrap font-semibold text-crimson underline">
+        {number}
+      </a>. Oculta los datos bancarios sensibles antes de enviarla.
+    </p>
   );
 }

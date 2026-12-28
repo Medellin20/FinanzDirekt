@@ -10,8 +10,6 @@ export const dynamic = "force-dynamic";
 const CHAMPS_TEXTE: (keyof Settings)[] = [
   "baseline",
   "email",
-  "telephone",
-  "whatsapp",
   "adresse",
   "horaires",
   "facebook",
