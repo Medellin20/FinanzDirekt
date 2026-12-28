@@ -21,6 +21,7 @@ function loadRoute() {
     exports: {},
     console,
     require(name) {
+      if (name === "@/lib/loan-alert") return { notifyLoan: async () => {} };
       if (name === "next/server") {
         return { NextResponse: { json: (body, init) => ({ body, init }) } };
       }
@@ -29,7 +30,7 @@ function loadRoute() {
         return {
           createDemande: async (demande) => {
             savedDemande = demande;
-            return { ...demande, id: "DEM-TEST" };
+            return { created: demande, id: "DEM-TEST" };
           },
           listDemandes: async () => [],
         };
@@ -54,6 +55,7 @@ function loadRoute() {
 
 function request(telephone) {
   return {
+    headers: new Headers(),
     json: async () => ({
       nom: "Dupont",
       email: "test@example.com",

@@ -17,7 +17,9 @@ export async function middleware(request: NextRequest) {
 
   if (!connecte) {
     const url = new URL("/admin/login", request.url);
-    url.searchParams.set("suite", pathname);
+    const id = request.nextUrl.searchParams.get("solicitud");
+    url.searchParams.set("suite", pathname === "/admin" && id
+      ? `/admin?solicitud=${encodeURIComponent(id)}` : pathname);
     return NextResponse.redirect(url);
   }
 

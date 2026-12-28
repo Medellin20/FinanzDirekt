@@ -10,7 +10,9 @@ import { ArrowLeft, ArrowRight, CircleAlert, Lock } from "lucide-react";
 function FormulaireConnexion() {
   const router = useRouter();
   const params = useSearchParams();
-  const suite = params.get("suite") || "/admin";
+  const target = params.get("suite") || "";
+  const suite = /^\/admin(?:\/(?:contact|paiement)|\?solicitud=DEM-[A-Z0-9]+)?$/.test(target)
+    ? target : "/admin";
 
   const [password, setPassword] = useState("");
   const [erreur, setErreur] = useState<string | null>(null);

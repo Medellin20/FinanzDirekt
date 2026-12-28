@@ -8,7 +8,8 @@ export const SESSION_COOKIE = "finora_admin";
 const MAX_AGE_SECONDS = 60 * 60 * 8; // 8 heures
 
 function secret() {
-  return process.env.AUTH_SECRET || "dev-secret-a-remplacer-en-production";
+  if (!process.env.AUTH_SECRET) throw new Error("Falta AUTH_SECRET");
+  return process.env.AUTH_SECRET;
 }
 
 function toBase64Url(bytes: ArrayBuffer) {
@@ -48,7 +49,7 @@ export async function createSessionToken(): Promise<{
 export async function verifySessionToken(
   token: string | undefined
 ): Promise<boolean> {
-  if (!token) return false;
+  if (!token || !process.env.AUTH_SECRET) return false;
   const [expiresAt, signature] = token.split(".");
   if (!expiresAt || !signature) return false;
   if (Number(expiresAt) < Date.now()) return false;

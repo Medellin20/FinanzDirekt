@@ -1,9 +1,13 @@
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
+import { SESSION_COOKIE, verifySessionToken } from "@/lib/auth";
 import TableauDemandes from "@/components/TableauDemandes";
 import { getSettings, listDemandes } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
 
-export default async function AdminDemandesPage() {
+export default async function AdminDemandesPage({ searchParams }: { searchParams: { solicitud?: string } }) {
+  if (!(await verifySessionToken(cookies().get(SESSION_COOKIE)?.value))) redirect("/admin/login");
   const [demandes, settings] = await Promise.all([
     listDemandes(),
     getSettings(),
@@ -18,7 +22,7 @@ export default async function AdminDemandesPage() {
           Haz clic en una fila para abrir la solicitud, cambiar su estado y registrar las conversaciones con el solicitante.
         </p>
       </div>
-      <TableauDemandes initiales={demandes} settings={settings} />
+      <TableauDemandes initiales={demandes} selection={searchParams.solicitud} settings={settings} />
     </>
   );
 }

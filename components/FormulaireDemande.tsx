@@ -1,7 +1,7 @@
 "use client";
 import { whatsappUrl } from "@/lib/contact";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Check, CircleAlert } from "lucide-react";
@@ -88,14 +88,16 @@ export default function FormulaireDemande({
     if (valider(etape)) setEtape((e) => Math.min(e + 1, 3));
   }
 
+  const submission = useRef("");
   async function envoyer() {
     if (!valider(2)) return;
     setEnvoi(true);
     setErreur(null);
     try {
+      submission.current ||= crypto.randomUUID();
       const res = await fetch("/api/demandes", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "Idempotency-Key": submission.current },
         body: JSON.stringify(form),
       });
       const responseText = await res.text();

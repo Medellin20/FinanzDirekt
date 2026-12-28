@@ -1,4 +1,5 @@
 import { promises as fs } from "fs";
+import { createHash, randomUUID } from "node:crypto";
 import path from "path";
 import { getStore } from "@netlify/blobs";
 import type { Demande, Settings } from "./types";
@@ -106,31 +107,42 @@ export async function listDemandes(): Promise<Demande[]> {
   return items.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 }
 
+let pendingSave: Promise<void> = Promise.resolve();
+
 export async function createDemande(
-  data: Omit<Demande, "id" | "createdAt" | "statut" | "note">
-): Promise<Demande> {
+  data: Omit<Demande, "id" | "createdAt" | "statut" | "note">,
+  submission = randomUUID() as string
+): Promise<{ id: string; created: Demande | null }> {
+  const digest = createHash("sha256").update(JSON.stringify([submission, data])).digest("hex");
+  const id = "DEM-" + digest.slice(0, 24).toUpperCase();
   const demande: Demande = {
     ...data,
-    id: `DEM-${Date.now().toString(36).toUpperCase()}`,
+    id,
     createdAt: new Date().toISOString(),
     statut: "nouvelle",
     note: "",
   };
   if (hasSupabaseConfig()) {
     const { error } = await getSupabase().from("demandes").insert({ id: demande.id, created_at: demande.createdAt, data: demande });
+    if (error?.code === "23505") return { id, created: null };
     if (error) throw error;
-    return demande;
+    return { id, created: demande };
   }
   if (useNetlifyBlobs()) {
-    await blobStore().setJSON(`demandes/${demande.id}`, demande, {
+    const result = await blobStore().setJSON(`demandes/${demande.id}`, demande, {
       onlyIfNew: true,
     });
-    return demande;
+    return { id, created: result.modified ? demande : null };
   }
-  const items = await readJson<Demande[]>(DEMANDES_FILE, []);
-  items.push(demande);
-  await writeJson(DEMANDES_FILE, items);
-  return demande;
+  const save = pendingSave.then(async () => {
+    const items = await readJson<Demande[]>(DEMANDES_FILE, []);
+    if (items.some(item => item.id === id)) return { id, created: null };
+    items.push(demande);
+    await writeJson(DEMANDES_FILE, items);
+    return { id, created: demande };
+  });
+  pendingSave = save.then(() => undefined, () => undefined);
+  return save;
 }
 
 export async function updateDemande(

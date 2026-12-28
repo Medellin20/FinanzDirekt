@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { notifyLoan } from "@/lib/loan-alert";
 import { cookies } from "next/headers";
 import { createDemande, listDemandes } from "@/lib/store";
 import { SESSION_COOKIE, verifySessionToken } from "@/lib/auth";
@@ -51,7 +52,8 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    const demande = await createDemande({
+    const submission = request.headers.get("Idempotency-Key");
+    const { id, created } = await createDemande({
       typePret: texte(body.typePret, 60),
       montant,
       duree: nombre(body.duree) || 12,
@@ -70,11 +72,18 @@ export async function POST(request: NextRequest) {
       telephone,
       email,
       message: texte(body.message, 2000),
-    });
+    }, submission && /^[a-zA-Z0-9_-]{16,128}$/.test(submission) ? submission : undefined);
 
-    return NextResponse.json({ id: demande.id }, { status: 201 });
-  } catch (error) {
-    console.error("Error al guardar la solicitud:", error);
+    if (created) {
+      try {
+        await notifyLoan(created);
+      } catch {
+        console.error("Resend: error al preparar el aviso", id);
+      }
+    }
+    return NextResponse.json({ id }, { status: 201 });
+  } catch {
+    console.error("Error al guardar la solicitud");
     return NextResponse.json(
       {
         error:

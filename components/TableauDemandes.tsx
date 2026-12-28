@@ -31,16 +31,18 @@ const FILTRES: Array<{ value: DemandeStatut | "toutes"; label: string }> = [
 
 export default function TableauDemandes({
   initiales,
+  selection,
   settings,
 }: {
   initiales: Demande[];
+  selection?: string;
   settings: Settings;
 }) {
   const [demandes, setDemandes] = useState(initiales);
   const [filtre, setFiltre] = useState<DemandeStatut | "toutes">("toutes");
   const [recherche, setRecherche] = useState("");
-  const [ouvert, setOuvert] = useState<Demande | null>(null);
-  const [note, setNote] = useState("");
+  const [ouvert, setOuvert] = useState<Demande | null>(() => initiales.find(d => d.id === selection) ?? null);
+  const [note, setNote] = useState(ouvert?.note ?? "");
   const [suppressionEnCours, setSuppressionEnCours] = useState(false);
   const [erreurSuppression, setErreurSuppression] = useState<string | null>(null);
 
